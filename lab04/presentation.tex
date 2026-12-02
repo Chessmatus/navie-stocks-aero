@@ -1,0 +1,144 @@
+\documentclass{beamer}
+\beamertemplatenavigationsymbolsempty
+\usecolortheme{beaver}
+\setbeamertemplate{footline}[page number]
+\setbeamertemplate{itemize item}{\textendash}
+\setbeamertemplate{section in toc}[sections numbered]
+\usepackage{fontspec}
+\setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\setsansfont{cmunss.otf}[BoldFont=cmunsx.otf,ItalicFont=cmunsi.otf,BoldItalicFont=cmunso.otf]
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\graphicspath{{figures/}{lab04/figures/}}
+\title{Как восстановить структуру уравнения по наблюдениям}
+\subtitle{Лабораторная № 4. Вариант 4 — Neural ODE}
+\author{}\institute{Foundation models for spatial-time series}\date{}
+\begin{document}
+\begin{frame}\maketitle\end{frame}
+\begin{frame}{План доклада}\tableofcontents[hideallsubsections]\end{frame}
+
+\section{Выборка и семейство уравнений}
+\begin{frame}{Что получает сеть и какой ответ даёт}
+В каждом опыте наблюдаем три канала $q,r,s$, их пространственные производные и шумный отклик $y=q_t$.
+\medskip
+\begin{enumerate}
+\item Составляем таблицу значений 17 возможных слагаемых.
+\item По таблице и отклику сеть прогнозирует, какие слагаемые входят в правую часть.
+\item По выбранным ветвям подбираем коэффициенты и проверяем отклик на новых состояниях.
+\end{enumerate}
+\medskip
+Например, для RLC-контура $q$ — ток, $r$ — заряд, $s$ — напряжение. Истинная структура содержит эти три ветви.
+\end{frame}
+
+\begin{frame}{Из каких слагаемых выбирается структура}\small
+Пусть $m_j\in\{0,1\}$ включает ветвь, $w_j$ задаёт её коэффициент, $a_j=m_jw_j$. Полная формула кандидата
+\[
+\begin{aligned}
+\widehat q_t={}&a_1q+a_2r+a_3s+a_4q_x+a_5q_{xx}+a_6q_{yy}\\
+&+a_7r_{xx}+a_8r_{yy}+a_9r_x+a_{10}s_x+a_{11}s_y\\
+&+a_{12}r q_x+a_{13}q r_x+a_{14}s q_y+a_{15}q s_y\\
+&+a_{16}r_y+a_{17}s r_y .
+\end{aligned}
+\]
+Каждая выбранная ветвь ведёт от оператора к сумме $q_t$. Отсюда $2^{17}$ возможных масок и ацикличность любого прогноза.
+\medskip
+
+Совпадение графа требует правильно определить каждое из 17 рёбер.
+\end{frame}
+
+\begin{frame}{Коллекция покрывает 14 физических тем}\small
+Синтетический вариант задания. Для каждой темы взята локальная скалярная редукция. Мембрана и теплопроводность рассмотрены отдельно.
+\medskip
+
+\begin{tabular}{@{}lr@{}}\toprule
+Скалярные модели & 15\\
+Различные эталонные маски & 14\\
+Обучение, по 8 реализаций модели & 120\\
+Тест, по 3 новые реализации модели & 45\\\bottomrule
+\end{tabular}
+\medskip
+
+В одном опыте — 320 точек для МНК, 192 для проверки удаления и 192 для итоговой ошибки. В новых профилях меняем амплитуды каналов. Стандартное отклонение шума составляет 6\% RMS чистого отклика.
+\end{frame}
+
+\section{Neural ODE и проверка рёбер}
+\begin{frame}{ОДУ описывает изменение оценки ребра}\small
+По полной регрессии измеряем вклад ветви $c_j=|w_j|\|X_j\|/\|y\|$ и сходство с откликом $d_j=|X_j^{T}y|/(\|X_j\|\|y\|)$. Пусть $h_j=(\log(1+20c_j),d_j)$.
+\[
+\begin{aligned}
+z_j(0)&=1.5,\\
+\frac{dz_j}{d\tau}&=v^T\tanh\!\left(A^T[h_j,z_j/5,\tau]^T+b\right)+d,\\
+p_j&=(1+e^{-z_j(1)})^{-1},\qquad m_j=\mathbf{1}[p_j\ge0.5].
+\end{aligned}
+\]
+Восемь шагов Эйлера по глубине сети $0\le\tau\le1$. Все ветви используют одни и те же 49 обучаемых параметров.
+\medskip
+
+Ограниченная производная $\tanh$ обеспечивает единственность траектории при фиксированных весах. Точность выбора рёбер проверяется на тесте.
+\end{frame}
+\begin{frame}{Как обучается прогноз графа}\small
+\[
+\begin{aligned}
+L={}&\mathrm{BCE}(m^*,p)
+ +0.5\left\langle\frac{[X_g(w^{\rm full}\odot p)-y_g]^2}
+ {\mathrm{RMS}(y_g)^2}\right\rangle\\
+ &+0.015\langle p\rangle+0.5\langle(p-p^I)^2\rangle .
+\end{aligned}
+\]
+\begin{enumerate}
+\item Эталон $m^*$ задаёт правильные ветви при обучении.
+\item Новые профили $(X_g,y_g)$ проверяют точность отклика при изменении амплитуд.
+\item Средняя оценка включения задаёт цену сложности.
+\item $p^I$ получается после зашумления наблюдаемой производной. Штраф ограничивает изменение прогноза.
+\end{enumerate}
+Adam, 110 эпох. В тесте сеть получает только наблюдения.
+\end{frame}
+\begin{frame}{Когда правило из ЛР 2 разрешает удаление}\small
+Для предложенной сетью к удалению ветви проверяем:
+\begin{enumerate}
+\item Входит ли ноль в 95\%-й интервал её коэффициента?
+\item После повторной подгонки остальных ветвей укладывается ли верхняя граница прироста RMSE в 0.25 стандартного отклонения остатков?
+\item Меняется ли распределение коэффициента при вмешательстве не более чем на одну исходную SD по расстоянию $W_1$?
+\end{enumerate}
+128 блочных реплик при каждой длине 4, 8 и 12 точек. Ветвь удаляется при выполнении всех условий для всех трёх длин. При смене графа сохранившиеся коэффициенты передаются в новую подгонку.
+\end{frame}
+
+\section{Результаты и пример RLC-контура}
+\begin{frame}{Neural ODE точно восстановила 42 графа из 45}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Метод & Точно & Лишние & Пропуски & Ошибка$^*$\\\midrule
+Порог вклада МНК & 41/45 & 5 & 1 & 5.99\%\\
+Neural ODE & 42/45 & 0 & 3 & 5.99\%\\
+Neural ODE + ЛР 2 & 6/45 & 94 & 0 & 6.24\%\\\bottomrule
+\end{tabular}
+\smallskip
+
+{\footnotesize $^*$Медиана относительной $L_2$-ошибки по новым шумным откликам.}
+\medskip
+
+Все три пропуска сети относятся к источнику в редукции слабого гравитационного поля. Правило вернуло этот член во всех трёх опытах. Одновременно оно сохранило 94 лишние ветви.
+\end{frame}
+\begin{frame}{Как менялся граф RLC-контура}
+\centering\includegraphics[width=\linewidth]{graph_sequence.png}
+\par\small МНК после проверки даёт
+$\widehat I_t=-0.53398 I-0.87835Q+0.62896V$.
+\end{frame}
+\begin{frame}{Производная и траектория проверяют разные свойства}\small
+\centering\includegraphics[width=\linewidth]{approximation.png}
+\par\raggedright Слева — один из шести тестовых профилей. Ошибка производной на всех шести составляет 5.91\%.
+\medskip
+
+Справа — решение при новом напряжении $V(t)=\cos(1.7t)+0.45\sin(0.6t)$ и $Q_t=I$. Ошибка траектории тока относительно чистого эталона составляет 0.44\%.
+\end{frame}
+\begin{frame}{Выводы и источники}\small
+\begin{enumerate}
+\item На новых реализациях знакомых уравнений сеть и порог МНК отличаются одним точно восстановленным графом.
+\item Строгое правило сохранения рёбер устранило пропуски и резко увеличило число лишних ветвей. Ошибка отклика слабо отражает эту разницу.
+\item Результат ограничен синтетическими локальными пробами с известным словарём и аналитическими производными.
+\end{enumerate}
+\medskip
+\footnotesize Chen et al., \href{https://proceedings.neurips.cc/paper/2018/hash/69386f6bb1dfed68692a24c8686939b9-Abstract.html}{Neural Ordinary Differential Equations}, NeurIPS 2018.\\
+Уравнения и физические обозначения: \href{https://polymathic-ai.org/the_well/datasets/acoustic_scattering_maze/}{The Well, Acoustic Scattering}, \href{https://polymathic-ai.org/the_well/datasets/MHD_64/}{MHD}, \href{https://meep.readthedocs.io/en/latest/Introduction/}{Meep}.\\
+Правило отбора — лабораторная № 2, проверка удаления ветви.
+\end{frame}
+\end{document}
