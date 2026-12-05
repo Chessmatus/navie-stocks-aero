@@ -1,0 +1,13 @@
+mode,task,reference,step,sinks,allowed,options,action,p_stop,p_unmasked
+rmse,synthetic_holdout_square,f = a*x**2,2,1,True,11,STOP,0.00037972451536916196,0.00037972451536916196
+rmse,synthetic_holdout_square_y,f = a*x**2 + b*y,4,1,True,11,STOP,0.00038668897468596697,0.00038668897468596697
+rmse,synthetic_holdout_square_difference_log,f = a*(x - y)**2 + b*log(1 + y),7,1,True,11,STOP,0.0003925572382286191,0.0003925572382286191
+rmse,synthetic_holdout_rational_sum,f = a*((x + y)/(1 + x**2)),5,1,True,11,STOP,0.0003863080346491188,0.0003863080346491188
+rmse,synthetic_holdout_product,f = x*y,1,1,True,11,STOP,0.0003774541837628931,0.0003774541837628931
+rmse,synthetic_holdout_square_difference,f = a*(x - y)**2,3,1,True,11,STOP,0.0003799831320066005,0.0003799831320066005
+j,synthetic_holdout_square,f = a*x**2,2,1,True,11,STOP,0.00035414661397226155,0.00035414661397226155
+j,synthetic_holdout_square_y,f = a*x**2 + b*y,4,1,True,11,STOP,0.00036395093775354326,0.00036395093775354326
+j,synthetic_holdout_square_difference_log,f = a*(x - y)**2 + b*log(1 + y),7,1,True,11,STOP,0.00037802918814122677,0.00037802918814122677
+j,synthetic_holdout_rational_sum,f = a*((x + y)/(1 + x**2)),5,1,True,11,STOP,0.0003713139158207923,0.0003713139158207923
+j,synthetic_holdout_product,f = x*y,1,1,True,11,STOP,0.00034494782448746264,0.00034494782448746264
+j,synthetic_holdout_square_difference,f = a*(x - y)**2,3,1,True,11,STOP,0.0003652636369224638,0.0003652636369224638

@@ -1,0 +1,463 @@
+\documentclass{beamer}
+\beamertemplatenavigationsymbolsempty
+\usecolortheme{beaver}
+\setbeamertemplate{footline}[page number]
+\setbeamertemplate{itemize item}{\textendash}
+\setbeamertemplate{section in toc}[sections numbered]
+\usepackage{fontspec}
+\setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\setsansfont{cmunss.otf}[BoldFont=cmunsx.otf,ItalicFont=cmunsi.otf,BoldItalicFont=cmunso.otf]
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+
+
+\newcommand{\slot}{\mathord{\vcenter{\hbox{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{0.56em}\rule{0.56em}{0pt}}}}}}
+\newsavebox{\formulabox}
+\newcommand{\fitmath}[1]{\sbox{\formulabox}{$\displaystyle #1$}\ifdim\wd\formulabox>\linewidth\resizebox{\linewidth}{!}{\usebox{\formulabox}}\else\usebox{\formulabox}\fi}
+\title{Как восстановить уравнение по наблюдениям с помощью GFlowNet}
+\subtitle{Лабораторная № 4. Символьная регрессия}
+\author{}\institute{Foundation models for spatial-time series}\date{}
+\begin{document}
+\begin{frame}\maketitle\end{frame}
+\begin{frame}{План доклада}\tableofcontents[hideallsubsections]\end{frame}
+
+\section{Постановка и данные}
+\begin{frame}{Что получает модель и что мы проверяем}
+Для одной задачи даны строки $(X_i,y_i)$. Ищем выражение $g(X;\theta)$, где дерево задаёт операции, а $\theta$ --- числа в его листьях.
+\medskip
+\begin{enumerate}
+\item На шести синтетических задачах известны исходные формулы. Можно проверить и ошибку, и точность восстановления структуры.
+\item На пяти физических зависимостях сопоставляем предсказания с измерениями и с физическим эталоном на той же выборке.
+\item Для каждой задачи обучаем две политики, меняя только способ расчёта награды. В каждом запуске выбираем дерево из 1024 финальных генераций.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Какие физические задачи решаем}\small
+\begin{enumerate}
+\item \textbf{Механика.} По координате и скорости предсказываем ускорение пружины и маятника. Эталоны $\ddot q=kq+d\dot q$ и $\ddot q=k\sin q+d\dot q$. Проверка на более поздних фрагментах экспериментальной записи.
+\item \textbf{След ротора, лабораторная №~1.} По центральным разностям $u_x,v_y$ предсказываем $w_z$. Для несжимаемой жидкости $w_z=-u_x-v_y$. В одном кадре берём 360 внутренних точек. По времени выделяем 10, 4 и 4 кадра.
+\item \textbf{СВЧ-линия, лабораторная №~2.} По частоте $U=f/(10\,\text{ГГц})$ отдельно оцениваем $\alpha(U)$ и $\beta(U)$. У каждого канала свой эталон $a\sqrt U+bU$. ZNA --- обучение, ENA --- выбор, VectorStar --- проверка на той же линии.
+\end{enumerate}
+\end{frame}
+
+\section{Как генерируется дерево}
+\begin{frame}{Как из последовательности токенов получается формула}\small
+Состояние --- частично заполненное дерево. Очередной токен занимает первое свободное место при обходе от корня, слева направо. Пример для $ax^2$
+\[
+\begin{aligned}
+\slot &\longrightarrow \times(\slot,\slot)\\
+ &\longrightarrow \times(\mathrm{square}(\slot),\slot)\\
+ &\longrightarrow \times(\mathrm{square}(x),\slot)\\
+ &\longrightarrow \times(\mathrm{square}(x),C_1).
+\end{aligned}
+\]
+Бинарная операция открывает два места, унарная --- одно. Переменная или коэффициент закрывает место. Когда дерево заполнено, подбираем $C_1$ по наблюдениям.
+\end{frame}
+\begin{frame}{Из каких операций выбирает политика}\small
+\[
++,\quad -,\quad \times,\quad \div,\quad (\cdot)^2,\quad
+\sqrt{\cdot},\quad \log,\quad \exp,\quad \sin,\quad \cos.
+\]
+Листья --- переменные задачи и независимые коэффициенты $C_i$. Глубина дерева не превышает 4. Коэффициент разрешён в корне или справа от бинарного узла. Вложенные тригонометрические функции и соседние взаимно обратные операции ограничены маской.
+\medskip
+
+Двухслойная LSTM ширины 250 получает токен родителя и корень левой соседней ветви. Скрытое состояние учитывает предысторию. Из допустимых действий берём случайный токен с вероятностью $P_F$.
+\end{frame}
+\begin{frame}{Как обучается распределение деревьев}\small
+При фиксированном порядке обхода обратный шаг единственен: удаляем последний токен. Поэтому $P_B=1$. Для траектории $\tau$ к дереву $G$ используем Trajectory Balance
+\[
+\mathcal L_{\rm TB}(\tau)=
+\left(\log Z+\sum_t\log P_F(a_t\mid s_t)-\log R(G)\right)^2 .
+\]
+В идеальном балансе вероятность дерева пропорциональна его награде. Для каждой задачи и каждой награды обучаем собственную политику и $Z$.
+\medskip
+
+64 шага Adam по 64 дерева, шаг $5\cdot10^{-4}$, seed 17. Константы дерева подбираем BFGS по MSE на train. После обучения ещё 1024 дерева сэмплируем при фиксированных весах.
+\end{frame}
+
+\section{Две награды и выбор победителя}
+\begin{frame}{Что входит в критерий студента}\small
+\[
+J=\frac{\mathrm{MSE}_{\rm val}}{\mathrm{mean}(y_{\rm train}^2)}
+ +0.002\,|E|+10^{-6}D_{\rm KL}+0.5\,d(G,G^*).
+\]
+\begin{enumerate}
+\item Первый член измеряет ошибку на validation относительно средней энергии обучающего отклика.
+\item $|E|$ считает рёбра графа вместе с ребром к выходу.
+\item $D_{\rm KL}$ сравнивает оценки коэффициентов до и после зануления заданного входа на тех же откликах.
+\item $d$ --- размер симметрической разности множеств сигнатур рёбер, делённый на размер объединения. Для $d$ нужен эталон $G^*$.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Как переносим критерий на новые деревья}\small
+\begin{enumerate}
+\item Для нелинейных коэффициентов ковариацию оцениваем по якобиану. При интервенции сравниваем общие идентифицируемые параметры на окне до 256 строк с учётом границы кадра.
+\item В новых задачах следа и СВЧ-линии исходное вмешательство не задано, поэтому вклад KL равен нулю. Фиксированную единицу эталона отличаем от обучаемого листа $C_i$.
+\item Для четырёх эталонов с линейными коэффициентами или без параметров сверили $J$ с исходным кодом студента. Максимальное абсолютное расхождение меньше $7\cdot10^{-11}$.
+\end{enumerate}
+Граф $G^*$ и validation доступны политике с наградой $J$ при обучении. Test используется после выбора победителя.
+\end{frame}
+\begin{frame}{Что различается в двух запусках}\small
+\[
+r_{\rm RMSE}=\frac1{1+\mathrm{RMSE}_{\rm train}},\qquad
+r_J=\frac1{1+\sqrt J}.
+\]
+Обе полезности преобразуем в положительную награду
+\[
+R=\max\{10^{-12},\;r(0.1+0.9r/b)\},
+\]
+где $b$ сглаживает лучшие полезности. Невалидный граф получает $10^{-12}$.
+\medskip
+
+В каждом запуске отбираем дерево с минимальной MSE на validation среди 1024 финальных генераций. Затем считаем MSE на test, подставляем обученные коэффициенты и упрощаем выражение. Предсказания упрощённой формулы сверены с деревом на всех трёх выборках.
+\end{frame}
+
+\section{Результаты на отложенных данных}
+
+\begin{frame}{Шесть синтетических формул}\small
+
+Победитель каждого запуска выбран по validation среди 1024 финальных деревьев.
+В таблице приведена MSE на отложенной выборке в квадрате единиц отклика.
+\medskip
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrr@{}}\toprule
+Задача & Награда RMSE & Награда $J$ & Эталон\\\midrule
+Квадрат & 0.0004191 & 0.1424 & 6.101e-07 \\
+Квадрат и линейный член & 0.001611 & 0.093 & 2.386e-07 \\
+Квадрат разности и логарифм & 0.08689 & 0.6697 & 1.241e-06 \\
+Рациональная сумма & 0.03754 & 0.1151 & 1.317e-06 \\
+Произведение & 7.267e-08 & 7.17e-08 & 7.17e-08 \\
+Квадрат разности & 0.05064 & 0.3609 & 1.069e-06 \\
+\bottomrule\end{tabular}\end{center}
+Сопоставляем значения внутри строки. У физических откликов разные единицы и масштабы.
+\end{frame}
+
+\begin{frame}{Пять физических зависимостей}\small
+
+Победитель каждого запуска выбран по validation среди 1024 финальных деревьев.
+В таблице приведена MSE на отложенной выборке в квадрате единиц отклика.
+\medskip
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrr@{}}\toprule
+Задача & Награда RMSE & Награда $J$ & Эталон\\\midrule
+Пружина & 129.5 & 7713 & 126.7 \\
+Маятник & 0.00506 & 0.01073 & 0.0004923 \\
+След ротора & 0.0004734 & 75.53 & 0.002948 \\
+Затухание СВЧ & 3.281e-06 & 4.087e-06 & 4.541e-06 \\
+Фаза СВЧ & 0.0001837 & 18.73 & 0.0001783 \\
+\bottomrule\end{tabular}\end{center}
+Сопоставляем значения внутри строки. У физических откликов разные единицы и масштабы.
+\end{frame}
+
+
+\begin{frame}{Ошибка на отложенном приборе VectorStar}\small
+\begin{center}\includegraphics[width=\linewidth]{microwave_residuals.pdf}\end{center}
+Для фазового коэффициента относительная ошибка, $\|\hat y-y\|_2/\|y\|_2$, составила $0.0057\%$ с наградой RMSE и $1.81\%$ с $J$. Тригонометрическая формула $J$ даёт систематическое отклонение по частоте.
+\end{frame}
+\begin{frame}{Какие закономерности удалось восстановить}\small
+\begin{enumerate}
+\item Для произведения политика с $J$ сгенерировала точное дерево $y\times x$. Его MSE совпала с эталонной. Это дерево встретилось один раз из 1024.
+\item На следе ротора политика с RMSE дала в исходных единицах
+\[
+w_z\approx-u_x-0.99998\,v_y+0.04491~\text{с}^{-1}.
+\]
+Это согласие с экспериментальным полем после обработки VIC\#. Переоткрытие закона на независимом сыром поле здесь не проверялось.
+\item При seed 17 для 10 из 11 задач тестовая MSE ниже у RMSE-награды. Все 22 победителя встретились в своих финальных выборках по одному разу.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Источники}\small
+\begin{enumerate}
+\item \href{https://arxiv.org/abs/2312.00396}{Li, Marinescu, Musslick. GFN-SR: Symbolic Regression with Generative Flow Networks.}
+\item \href{https://github.com/ILIAHHne63/lab4/tree/99df0241b1ead958fddc1383a8747fe9ac6e2c07}{Репозиторий студента. Генератор шести задач, разбиения и реализация критерия $J$.}
+\item \href{https://doi.org/10.1126/science.1165893}{Schmidt и Lipson. Экспериментальные механические системы.}
+\item \href{https://doi.org/10.1103/9pwb-ky8n}{Hillestad и соавт. След ротора.} \href{https://doi.org/10.18710/SX0ZQT}{Архив измерений DataverseNO.}
+\item \href{https://doi.org/10.3390/s23094548}{Hatab и соавт. Измерение постоянной распространения.} \href{https://doi.org/10.3217/6bd26-5cp67}{Архив измерений СВЧ-линии.}
+\end{enumerate}
+\end{frame}
+\section{Приложение. Все 22 дерева}
+
+\begin{frame}{Квадрат~--- награда RMSE}\footnotesize
+Эталон $f=ax^2$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/01_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/01_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx - 2.66846 x \left(x - 0.405833\right) - e^{x} + 0.998978}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.0003855 & 0.0004191 & 6.101e-07\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 1.383, test 1.47.\\
+Частота дерева 1/1024. Различных деревьев 777.
+\end{frame}
+
+\begin{frame}{Квадрат~--- награда J}\footnotesize
+Эталон $f=ax^2$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/01_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/01_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx x + \left(x + 7.17987\right) \cos{\left(x \right)} + \cos{\left(3 x + 1.59622 \right)} - 7.13838}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.1154 & 0.1424 & 6.101e-07\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 1.828, test 1.887.\\
+Частота дерева 1/1024. Различных деревьев 778.
+\end{frame}
+
+\begin{frame}{Квадрат и линейный член~--- награда RMSE}\footnotesize
+Эталон $f=ax^2+by$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/02_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/02_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx \frac{y \left(x^{2} + 0.242604 y\right) \left(y - \cos{\left(y \right)} - 5.37734\right)}{4 \sin{\left(y \right)}}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.001622 & 0.001611 & 2.386e-07\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 0.6214, test 0.7326.\\
+Частота дерева 1/1024. Различных деревьев 749.
+\end{frame}
+
+\begin{frame}{Квадрат и линейный член~--- награда J}\footnotesize
+Эталон $f=ax^2+by$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/02_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/02_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx \cos{\left(x^{2} + y - 4.40361 \right)}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.1052 & 0.093 & 2.386e-07\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 1.135, test 1.236.\\
+Частота дерева 1/1024. Различных деревьев 739.
+\end{frame}
+
+\begin{frame}{Квадрат разности и логарифм~--- награда RMSE}\footnotesize
+Эталон $f=a(x-y)^2+b\log(1+y)$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/03_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/03_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx - \left(- 0.166077 x + 2.47091 y\right) \left(x - y + 0.942741\right) + \cos{\left(\left(y - 1.04908\right)^{2} \right)}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.09598 & 0.08689 & 1.241e-06\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 1.911, test 1.933.\\
+Частота дерева 1/1024. Различных деревьев 778.
+\end{frame}
+
+\begin{frame}{Квадрат разности и логарифм~--- награда J}\footnotesize
+Эталон $f=a(x-y)^2+b\log(1+y)$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/03_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/03_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx - 2 x^{3} + \left(- x + y\right)^{2} + \left|{x}\right|}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.6876 & 0.6697 & 1.241e-06\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 2.249, test 2.247.\\
+Частота дерева 1/1024. Различных деревьев 747.
+\end{frame}
+
+\begin{frame}{Рациональная сумма~--- награда RMSE}\footnotesize
+Эталон $f=a(x+y)/(1+x^2)$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/04_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/04_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx - 0.0524596 x y - 1.30289 x - 2.62834 y + e^{y} + \cos{\left(y \right)} - 2.01317}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.02725 & 0.03754 & 1.317e-06\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 1.024, test 1.239.\\
+Частота дерева 1/1024. Различных деревьев 762.
+\end{frame}
+
+\begin{frame}{Рациональная сумма~--- награда J}\footnotesize
+Эталон $f=a(x+y)/(1+x^2)$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/04_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/04_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx - \frac{3 x}{2} - y}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.09514 & 0.1151 & 1.317e-06\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 1.875, test 2.328.\\
+Частота дерева 1/1024. Различных деревьев 766.
+\end{frame}
+
+\begin{frame}{Произведение~--- награда RMSE}\footnotesize
+Эталон $f=xy$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/05_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/05_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx \left(2.15976 x - 2.03018 \cdot 10^{-5}\right) \left(0.462984 y - 2.87575 \cdot 10^{-7}\right)}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+6.891e-08 & 7.267e-08 & 7.17e-08\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 0.2807, test 0.3144.\\
+Частота дерева 1/1024. Различных деревьев 760.
+\end{frame}
+
+\begin{frame}{Произведение~--- награда J}\footnotesize
+Эталон $f=xy$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/05_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/05_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx x y}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+6.886e-08 & 7.17e-08 & 7.17e-08\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 0.6836, test 0.713.\\
+Частота дерева 1/1024. Различных деревьев 760.
+\end{frame}
+
+\begin{frame}{Квадрат разности~--- награда RMSE}\footnotesize
+Эталон $f=a(x-y)^2$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/06_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/06_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx \left(1.49523 x - y - 0.00835893\right)^{2}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.05315 & 0.05064 & 1.069e-06\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 1.591, test 1.247.\\
+Частота дерева 1/1024. Различных деревьев 773.
+\end{frame}
+
+\begin{frame}{Квадрат разности~--- награда J}\footnotesize
+Эталон $f=a(x-y)^2$. $x,y$ в единицах исходной выборки.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/06_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/06_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{f\approx \left(y^{2} + 1.47794 y + \cos{\left(x + 2.02011 \right)}\right)^{2}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.3279 & 0.3609 & 1.069e-06\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 2.651, test 2.014.\\
+Частота дерева 1/1024. Различных деревьев 744.
+\end{frame}
+
+\begin{frame}{Пружина~--- награда RMSE}\footnotesize
+Эталон $\ddot q=kq+d\dot q$. $Q=q/68.6387$, $V=\dot q/170.325$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/07_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/07_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{\ddot q\approx - 0.708093 Q V - 414.205 Q}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+83.86 & 129.5 & 126.7\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 2.786e+05, test 2.907e+05.\\
+Частота дерева 1/1024. Различных деревьев 756.
+\end{frame}
+
+\begin{frame}{Пружина~--- награда J}\footnotesize
+Эталон $\ddot q=kq+d\dot q$. $Q=q/68.6387$, $V=\dot q/170.325$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/07_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/07_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{\ddot q\approx 414.338 Q \left(Q^{3} V^{4} - 1\right)}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+1.281e+04 & 7713 & 126.7\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 5.08e+05, test 4.97e+05.\\
+Частота дерева 1/1024. Различных деревьев 736.
+\end{frame}
+
+\begin{frame}{Маятник~--- награда RMSE}\footnotesize
+Эталон $\ddot q=k\sin q+d\dot q$. $Q=q/1$, $V=\dot q/0.885284$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/08_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/08_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{\ddot q\approx - 1.03832 Q}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.004097 & 0.00506 & 0.0004923\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 0.7271, test 0.677.\\
+Частота дерева 1/1024. Различных деревьев 751.
+\end{frame}
+
+\begin{frame}{Маятник~--- награда J}\footnotesize
+Эталон $\ddot q=k\sin q+d\dot q$. $Q=q/1$, $V=\dot q/0.885284$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/08_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/08_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{\ddot q\approx - 0.895898 \sin{\left(2 Q \right)}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.01528 & 0.01073 & 0.0004923\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 1.694, test 1.441.\\
+Частота дерева 1/1024. Различных деревьев 751.
+\end{frame}
+
+\begin{frame}{След ротора~--- награда RMSE}\footnotesize
+Эталон $w_z=-(u_x+v_y)$. $A=u_x/8.24227$, $B=v_y/8.24227$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/09_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/09_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{w_z\approx - 8.24227 A - 8.24207 B + 0.0449147}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+0.0003496 & 0.0004734 & 0.002948\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 201.1, test 213.5.\\
+Частота дерева 1/1024. Различных деревьев 801.
+\end{frame}
+
+\begin{frame}{След ротора~--- награда J}\footnotesize
+Эталон $w_z=-(u_x+v_y)$. $A=u_x/8.24227$, $B=v_y/8.24227$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/09_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/09_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{w_z\approx 8.24227 \left(- A - B - \cos{\left(A \right)} + \cos{\left(B \right)}\right) \sin{\left(B^{2} \right)}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+55.46 & 75.53 & 0.002948\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 220.9, test 239.3.\\
+Частота дерева 1/1024. Различных деревьев 772.
+\end{frame}
+
+\begin{frame}{Затухание СВЧ~--- награда RMSE}\footnotesize
+Эталон $\alpha=a\sqrt U+bU$. $U=f/(10\,\text{ГГц})$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/10_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/10_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{\alpha\approx 0.0657295 \sqrt{U - 0.0449667}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+4.625e-06 & 3.281e-06 & 4.541e-06\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 0.0002897, test 0.0003901.\\
+Частота дерева 1/1024. Различных деревьев 829.
+\end{frame}
+
+\begin{frame}{Затухание СВЧ~--- награда J}\footnotesize
+Эталон $\alpha=a\sqrt U+bU$. $U=f/(10\,\text{ГГц})$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/10_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/10_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{\alpha\approx \frac{0.0647306 \left(U - 0.0104142\right)}{\sqrt{U}}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+4.701e-06 & 4.087e-06 & 4.541e-06\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 0.001001, test 0.00152.\\
+Частота дерева 1/1024. Различных деревьев 819.
+\end{frame}
+
+\begin{frame}{Фаза СВЧ~--- награда RMSE}\footnotesize
+Эталон $\beta=a\sqrt U+bU$. $U=f/(10\,\text{ГГц})$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/11_rmse.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/11_rmse.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{\beta\approx 211.835 \sqrt{\frac{U + 0.00673945}{U}} \left(0.992779 U - 0.00317489\right)}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+5.109e-05 & 0.0001837 & 0.0001783\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 5290, test 7425.\\
+Частота дерева 1/1024. Различных деревьев 835.
+\end{frame}
+
+\begin{frame}{Фаза СВЧ~--- награда J}\footnotesize
+Эталон $\beta=a\sqrt U+bU$. $U=f/(10\,\text{ГГц})$.
+\begin{columns}[c,onlytextwidth]\begin{column}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=.41\textheight,keepaspectratio]{trees/11_j.pdf}\end{column}\begin{column}{.50\linewidth}\centering\scriptsize Распределение MSE\par\includegraphics[width=\linewidth]{distributions/11_j.pdf}\end{column}\end{columns}\smallskip
+После подбора коэффициентов и упрощения, в единицах отклика
+\[\fitmath{\beta\approx 239.123 \sin{\left(0.101487 U^{3} \right)} + 239.123 \cos{\left(U - 1.6472 \right)}}\]
+\begin{tabular}{@{}lll@{}}\toprule MSE validation & MSE test & MSE эталона на test\\\midrule
+19.94 & 18.73 & 0.0001783\\\bottomrule\end{tabular}
+\smallskip
+
+Медиана конечных MSE: validation 3.522e+04, test 5.592e+04.\\
+Частота дерева 1/1024. Различных деревьев 828.
+\end{frame}
+
+\end{document}

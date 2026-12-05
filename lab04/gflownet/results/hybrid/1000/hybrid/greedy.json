@@ -1,0 +1,158 @@
+[
+  {
+    "case": "synthetic_holdout_square",
+    "reference": "f = a*x**2",
+    "graph": {
+      "nodes": [
+        [
+          "SCALE",
+          12,
+          62
+        ]
+      ],
+      "roots": [
+        67
+      ]
+    },
+    "validation_mse": 1.2731218051681683,
+    "distance": 1.0,
+    "formula": "f = (x × a)",
+    "J_reference": 1.5472117582977012,
+    "J_invalid_reason": null,
+    "test_rel_l2": 0.9969394013277482,
+    "test_mse": 1.3465664822138703,
+    "weights": {
+      "a": -0.13979147924706958
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_y",
+    "reference": "f = a*x**2 + b*y",
+    "graph": {
+      "nodes": [
+        [
+          "SCALE",
+          12,
+          62
+        ]
+      ],
+      "roots": [
+        67
+      ]
+    },
+    "validation_mse": 0.3454241366636526,
+    "distance": 1.0,
+    "formula": "f = (x × a)",
+    "J_reference": 1.5419114892965102,
+    "J_invalid_reason": null,
+    "test_rel_l2": 1.0354253042663766,
+    "test_mse": 0.4190457300343351,
+    "weights": {
+      "a": -0.4067586029605124
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_difference_log",
+    "reference": "f = a*(x - y)**2 + b*log(1 + y)",
+    "graph": {
+      "nodes": [
+        [
+          "SCALE",
+          12,
+          62
+        ]
+      ],
+      "roots": [
+        67
+      ]
+    },
+    "validation_mse": 1.9073697529692004,
+    "distance": 1.0,
+    "formula": "f = (x × a)",
+    "J_reference": 1.4707926559935702,
+    "J_invalid_reason": null,
+    "test_rel_l2": 1.0053025198549674,
+    "test_mse": 1.9211682218263417,
+    "weights": {
+      "a": -0.07853384413948955
+    }
+  },
+  {
+    "case": "synthetic_holdout_rational_sum",
+    "reference": "f = a*((x + y)/(1 + x**2))",
+    "graph": {
+      "nodes": [
+        [
+          "SCALE",
+          12,
+          62
+        ]
+      ],
+      "roots": [
+        67
+      ]
+    },
+    "validation_mse": 0.5543948262125576,
+    "distance": 1.0,
+    "formula": "f = (x × a)",
+    "J_reference": 0.9678275120438338,
+    "J_invalid_reason": null,
+    "test_rel_l2": 0.7169772517247105,
+    "test_mse": 0.626684963512947,
+    "weights": {
+      "a": -1.3129313480596316
+    }
+  },
+  {
+    "case": "synthetic_holdout_product",
+    "reference": "f = x*y",
+    "graph": {
+      "nodes": [
+        [
+          "SCALE",
+          12,
+          62
+        ]
+      ],
+      "roots": [
+        67
+      ]
+    },
+    "validation_mse": 0.06765480974724986,
+    "distance": 1.0,
+    "formula": "f = (x × a)",
+    "J_reference": 1.3589459139489564,
+    "J_invalid_reason": null,
+    "test_rel_l2": 1.0092321696553923,
+    "test_mse": 0.07730292792053545,
+    "weights": {
+      "a": 0.07972519147926242
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_difference",
+    "reference": "f = a*(x - y)**2",
+    "graph": {
+      "nodes": [
+        [
+          "SCALE",
+          12,
+          62
+        ]
+      ],
+      "roots": [
+        67
+      ]
+    },
+    "validation_mse": 2.30830039189168,
+    "distance": 1.0,
+    "formula": "f = (x × a)",
+    "J_reference": 1.5550112564671394,
+    "J_invalid_reason": null,
+    "test_rel_l2": 0.9995689494994394,
+    "test_mse": 1.6841067957504845,
+    "weights": {
+      "a": 0.02853788548468258
+    }
+  }
+]

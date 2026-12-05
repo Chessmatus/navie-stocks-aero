@@ -1,0 +1,398 @@
+[
+  {
+    "case": "synthetic_holdout_square",
+    "reference": "f = a*x**2",
+    "method": "flow",
+    "valid": 28,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = ((1 × (1 × b)) − ((1 × (0 × b)) − ((1 × (1 × a)) − ((1 × (y × b)) − ((1 × (0 × a)) − ((1 × (y × a)) − ((x × a) − (1 × (x × b)))))))))",
+      "J_reference": 1.1284243414064843,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.7853666007801765,
+      "test_mse": 0.8356706224701953,
+      "weights": {
+        "a": -0.3913457512917992,
+        "b": -0.25393823665865467
+      },
+      "selection_cost": 0.6284243414064844,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 0.9767441860465116,
+      "formula": "f = (((((x × a) × sin(x)) + (sin((x × x)) × b)) − ((y × b) + (((x − 0) × ((x × x) × b)) − (−(−((0 × (1 × b)))) × (x)²)))) − (x × b))",
+      "J_reference": 0.5673997482066901,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.03172002799742286,
+      "test_mse": 0.0013631931739978699,
+      "weights": {
+        "a": -3.527437107488019,
+        "b": 0.003949745031441762
+      },
+      "selection_cost": 0.07902765518343441,
+      "proposal": 13
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_y",
+    "reference": "f = a*x**2 + b*y",
+    "method": "flow",
+    "valid": 29,
+    "greedy": {
+      "distance": 0.9607843137254902,
+      "formula": "f = ((1 × (1 × b)) − ((1 × (0 × b)) − ((1 × (1 × a)) − ((1 × (y × b)) − ((1 × (0 × a)) − ((1 × (y × a)) − ((x × a) − (1 × (x × b)))))))))",
+      "J_reference": 1.3861411891931426,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.9085771216381984,
+      "test_mse": 0.32266173509824614,
+      "weights": {
+        "a": -0.26720754954353904,
+        "b": 0.06430900325484278
+      },
+      "selection_cost": 0.9057347300400029,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 0.9791666666666666,
+      "formula": "f = (((((x − 0) × b) − 0) + (((((x × y) × (x × y)) × b) + ((x)² × b)) − (((x − 0) × a) + (y × −((1 × b)))))) − ((x × a) − (x × (x × b))))",
+      "J_reference": 0.6465473957071709,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.2906182124071616,
+      "test_mse": 0.03301182432281246,
+      "weights": {
+        "a": -0.26708974477048153,
+        "b": -0.5879353408449747
+      },
+      "selection_cost": 0.1569157448842501,
+      "proposal": 26
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_difference_log",
+    "reference": "f = a*(x - y)**2 + b*log(1 + y)",
+    "method": "flow",
+    "valid": 30,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = ((1 × (1 × b)) − ((1 × (0 × b)) − ((1 × (1 × a)) − ((1 × (y × b)) − ((1 × (0 × a)) − ((1 × (y × a)) − ((x × a) − (1 × (x × b)))))))))",
+      "J_reference": 1.0372205531229841,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.6643164970083881,
+      "test_mse": 0.838922663290856,
+      "weights": {
+        "a": 0.4175608533544194,
+        "b": 0.46462181302103944
+      },
+      "selection_cost": 0.5372204747908742,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = ((((x / 1))² × (x × a)) − ((((x × b) − ((x / 1) × a)) − (((x / 1) × b) − ((1 × sin(x)) × b))) − ((sin(x) × ((x × 1) × b)) − ((y − (1 × b)) × sin(x)))))",
+      "J_reference": 0.9825869352613172,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.6677090542508912,
+      "test_mse": 0.8475130277919218,
+      "weights": {
+        "a": 0.03254567349904138,
+        "b": 2.6985340049492486
+      },
+      "selection_cost": 0.48258686312158056,
+      "proposal": 19
+    }
+  },
+  {
+    "case": "synthetic_holdout_rational_sum",
+    "reference": "f = a*((x + y)/(1 + x**2))",
+    "method": "flow",
+    "valid": 30,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = ((1 × (1 × b)) − ((1 × (0 × b)) − ((1 × (1 × a)) − ((1 × (y × b)) − ((1 × (0 × a)) − ((1 × (y × a)) − ((x × a) − (1 × (x × b)))))))))",
+      "J_reference": 0.9381790168492451,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.6686205730971194,
+      "test_mse": 0.5450018698232889,
+      "weights": {
+        "a": -0.4926725194671188,
+        "b": 0.8495387690476359
+      },
+      "selection_cost": 0.43816388082790025,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = (((1 × b) − (((0 − 0) × b) − (((x × a) − ((1 × (x × b)) − ((y × b) × x))) − (((1 × 1) × b) − ((y × a) × (1 × 1)))))) − ((1)² × b))",
+      "J_reference": 0.6085830565198606,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.1926711030528142,
+      "test_mse": 0.045255533483935774,
+      "weights": {
+        "a": -1.448920711236699,
+        "b": -0.028043694503964288
+      },
+      "selection_cost": 0.10858027042414994,
+      "proposal": 2
+    }
+  },
+  {
+    "case": "synthetic_holdout_product",
+    "reference": "f = x*y",
+    "method": "flow",
+    "valid": 30,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = ((1 × (1 × b)) − ((1 × (0 × b)) − ((1 × (1 × a)) − ((1 × (y × b)) − ((1 × (0 × a)) − ((1 × (y × a)) − ((x × a) − (1 × (x × b)))))))))",
+      "J_reference": 1.44247728719746,
+      "J_invalid_reason": null,
+      "test_rel_l2": 1.0100430846973978,
+      "test_mse": 0.0774272031725092,
+      "weights": {
+        "a": 0.037404836381845004,
+        "b": -0.04258200293950947
+      },
+      "selection_cost": 0.942477075334331,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 0.9534883720930233,
+      "formula": "f = (((x × a) + (((1 × 1) × (x × y)) × b)) − (((((0 − ((1 × 1) × b)) × (1 × ((x × 1) − 0))) − ((x × b) − sin(x))) − ((x × y) × b)) + (0 × b)))",
+      "J_reference": null,
+      "J_invalid_reason": "Нет общей определимой KL после интервенции",
+      "test_rel_l2": 0.06323476561812479,
+      "test_mse": 0.00030347687206621135,
+      "weights": {
+        "a": -0.07677307734089765,
+        "b": 0.500253504966441
+      },
+      "selection_cost": 0.0882602189775965,
+      "proposal": 5
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_difference",
+    "reference": "f = a*(x - y)**2",
+    "method": "flow",
+    "valid": 32,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = ((1 × (1 × b)) − ((1 × (0 × b)) − ((1 × (1 × a)) − ((1 × (y × b)) − ((1 × (0 × a)) − ((1 × (y × a)) − ((x × a) − (1 × (x × b)))))))))",
+      "J_reference": 1.232628014730008,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.7896847242766873,
+      "test_mse": 1.0511182798235295,
+      "weights": {
+        "a": 0.37222271717124544,
+        "b": 0.3992121805171623
+      },
+      "selection_cost": 0.7326250285099176,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = ((((x / 1) × ((y × a) − −((x × a)))) − (((y × (y × b)) − ((x × a) × −(x))) − ((x × x) × (0 × (1 × b))))) − ((x × b) × −((−(x))²)))",
+      "J_reference": 0.8346982784662493,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.5644207133318536,
+      "test_mse": 0.5369699735001634,
+      "weights": {
+        "a": -3.3499067224174066,
+        "b": -1.6394043075117462
+      },
+      "selection_cost": 0.33468647335442037,
+      "proposal": 19
+    }
+  },
+  {
+    "case": "synthetic_holdout_square",
+    "reference": "f = a*x**2",
+    "method": "reinforce",
+    "valid": 33,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = (x × a)",
+      "J_reference": 1.5472117582977012,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.9969394013277482,
+      "test_mse": 1.3465664822138703,
+      "weights": {
+        "a": -0.13979147924706958
+      },
+      "selection_cost": 1.0472117582977012,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = (1 × a)",
+      "J_reference": 0.9484145263015602,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.6914375260871035,
+      "test_mse": 0.6477332199498509,
+      "weights": {
+        "a": -0.7909376884400091
+      },
+      "selection_cost": 0.4484145263015602,
+      "proposal": 1
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_y",
+    "reference": "f = a*x**2 + b*y",
+    "method": "reinforce",
+    "valid": 31,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = (x × a)",
+      "J_reference": 1.5419114892965102,
+      "J_invalid_reason": null,
+      "test_rel_l2": 1.0354253042663766,
+      "test_mse": 0.4190457300343351,
+      "weights": {
+        "a": -0.4067586029605124
+      },
+      "selection_cost": 1.0419114892965102,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = (1 × a)",
+      "J_reference": 1.0253378481272875,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.7218434467995131,
+      "test_mse": 0.20366195451859914,
+      "weights": {
+        "a": -0.39192604156515076
+      },
+      "selection_cost": 0.5253378481272873,
+      "proposal": 13
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_difference_log",
+    "reference": "f = a*(x - y)**2 + b*log(1 + y)",
+    "method": "reinforce",
+    "valid": 33,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = (x × a)",
+      "J_reference": 1.4707926559935702,
+      "J_invalid_reason": null,
+      "test_rel_l2": 1.0053025198549674,
+      "test_mse": 1.9211682218263417,
+      "weights": {
+        "a": -0.07853384413948955
+      },
+      "selection_cost": 0.9707926559935702,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = (1 × a)",
+      "J_reference": 1.0585913195689223,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.8027868101584417,
+      "test_mse": 1.2251021691419066,
+      "weights": {
+        "a": 0.896049900712075
+      },
+      "selection_cost": 0.5585913195689224,
+      "proposal": 1
+    }
+  },
+  {
+    "case": "synthetic_holdout_rational_sum",
+    "reference": "f = a*((x + y)/(1 + x**2))",
+    "method": "reinforce",
+    "valid": 33,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = (x × a)",
+      "J_reference": 0.9678275120438338,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.7169772517247105,
+      "test_mse": 0.626684963512947,
+      "weights": {
+        "a": -1.3129313480596316
+      },
+      "selection_cost": 0.4678275120438338,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = (x × a)",
+      "J_reference": 0.9678275120438338,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.7169772517247105,
+      "test_mse": 0.626684963512947,
+      "weights": {
+        "a": -1.3129313480596316
+      },
+      "selection_cost": 0.4678275120438338,
+      "proposal": 0
+    }
+  },
+  {
+    "case": "synthetic_holdout_product",
+    "reference": "f = x*y",
+    "method": "reinforce",
+    "valid": 33,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = (x × a)",
+      "J_reference": 1.3589459139489564,
+      "J_invalid_reason": null,
+      "test_rel_l2": 1.0092321696553923,
+      "test_mse": 0.07730292792053545,
+      "weights": {
+        "a": 0.07972519147926242
+      },
+      "selection_cost": 0.8589459139489564,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = (x × a)",
+      "J_reference": 1.3589459139489564,
+      "J_invalid_reason": null,
+      "test_rel_l2": 1.0092321696553923,
+      "test_mse": 0.07730292792053545,
+      "weights": {
+        "a": 0.07972519147926242
+      },
+      "selection_cost": 0.8589459139489564,
+      "proposal": 0
+    }
+  },
+  {
+    "case": "synthetic_holdout_square_difference",
+    "reference": "f = a*(x - y)**2",
+    "method": "reinforce",
+    "valid": 33,
+    "greedy": {
+      "distance": 1.0,
+      "formula": "f = (x × a)",
+      "J_reference": 1.5550112564671394,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.9995689494994394,
+      "test_mse": 1.6841067957504845,
+      "weights": {
+        "a": 0.02853788548468258
+      },
+      "selection_cost": 1.0550112564671394,
+      "proposal": 0
+    },
+    "best": {
+      "distance": 1.0,
+      "formula": "f = (1 × a)",
+      "J_reference": 1.0655789516133694,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.7841273469509347,
+      "test_mse": 1.0363759245962547,
+      "weights": {
+        "a": 0.9697566265794098
+      },
+      "selection_cost": 0.5655789516133692,
+      "proposal": 3
+    }
+  }
+]

@@ -1,0 +1,230 @@
+{
+  "hybrid": [
+    {
+      "case": "t01_ns2d_spectral",
+      "distance": 0.6666666666666666
+    },
+    {
+      "case": "t02_ns3d_taylor_green",
+      "distance": 0.8461538461538461
+    },
+    {
+      "case": "t03_maxwell_plane_waves",
+      "distance": 1.0
+    },
+    {
+      "case": "t04_maxwell_yee_steps",
+      "distance": 0.625
+    },
+    {
+      "case": "t05_spring_measurement",
+      "distance": 0.75
+    },
+    {
+      "case": "t06_rlc_measurement",
+      "distance": 0.9230769230769231
+    },
+    {
+      "case": "t07_yeoh_measurement",
+      "distance": 0.8333333333333334
+    },
+    {
+      "case": "t08_single_wave",
+      "distance": 1.0
+    },
+    {
+      "case": "t09_pendulum_measurement",
+      "distance": 1.0
+    },
+    {
+      "case": "t10_acoustic_averaged",
+      "distance": 0.6666666666666666
+    },
+    {
+      "case": "t11_euler_eos_published",
+      "distance": 1.0
+    },
+    {
+      "case": "t01_vorticity",
+      "distance": 0.75
+    },
+    {
+      "case": "t05_spring",
+      "distance": 0.75
+    },
+    {
+      "case": "t08_wave",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_linear_x",
+      "distance": 0.0
+    },
+    {
+      "case": "synthetic_train_linear_y",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_sum",
+      "distance": 0.75
+    },
+    {
+      "case": "synthetic_train_mixed",
+      "distance": 0.7777777777777778
+    },
+    {
+      "case": "synthetic_train_square_y",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_square_sum",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_product_linear",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_log_linear",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_log_y",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_rational_square",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_rational_xy",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_reciprocal_linear",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_product_log",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_shifted_product",
+      "distance": 1.0
+    }
+  ],
+  "hybrid_tb": [
+    {
+      "case": "t01_ns2d_spectral",
+      "distance": 0.6666666666666666
+    },
+    {
+      "case": "t02_ns3d_taylor_green",
+      "distance": 0.75
+    },
+    {
+      "case": "t03_maxwell_plane_waves",
+      "distance": 0.75
+    },
+    {
+      "case": "t04_maxwell_yee_steps",
+      "distance": 0.7777777777777778
+    },
+    {
+      "case": "t05_spring_measurement",
+      "distance": 0.75
+    },
+    {
+      "case": "t06_rlc_measurement",
+      "distance": 0.9230769230769231
+    },
+    {
+      "case": "t07_yeoh_measurement",
+      "distance": 0.8461538461538461
+    },
+    {
+      "case": "t08_single_wave",
+      "distance": 1.0
+    },
+    {
+      "case": "t09_pendulum_measurement",
+      "distance": 1.0
+    },
+    {
+      "case": "t10_acoustic_averaged",
+      "distance": 1.0
+    },
+    {
+      "case": "t11_euler_eos_published",
+      "distance": 1.0
+    },
+    {
+      "case": "t01_vorticity",
+      "distance": 0.8333333333333334
+    },
+    {
+      "case": "t05_spring",
+      "distance": 0.75
+    },
+    {
+      "case": "t08_wave",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_linear_x",
+      "distance": 0.75
+    },
+    {
+      "case": "synthetic_train_linear_y",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_sum",
+      "distance": 0.8333333333333334
+    },
+    {
+      "case": "synthetic_train_mixed",
+      "distance": 0.8461538461538461
+    },
+    {
+      "case": "synthetic_train_square_y",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_square_sum",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_product_linear",
+      "distance": 0.8571428571428571
+    },
+    {
+      "case": "synthetic_train_log_linear",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_log_y",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_rational_square",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_rational_xy",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_reciprocal_linear",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_product_log",
+      "distance": 1.0
+    },
+    {
+      "case": "synthetic_train_shifted_product",
+      "distance": 1.0
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "summary": [
+    {
+      "step": 210,
+      "method": "flow",
+      "typical": 0.6412742169150105,
+      "primary": 0.7022868545196697,
+      "greedy": 0.8613413809380996,
+      "min_draw": 0.38024268924780497,
+      "max_draw": 0.7022868545196697,
+      "exact": 0,
+      "exact_proposals": 0,
+      "missing": 0
+    },
+    {
+      "step": 210,
+      "method": "reinforce",
+      "typical": 0.7529853968752238,
+      "primary": 0.7529853968752238,
+      "greedy": 0.7934570785546882,
+      "min_draw": 0.7194103492621118,
+      "max_draw": 0.7529853968752238,
+      "exact": 0,
+      "exact_proposals": 0,
+      "missing": 0
+    },
+    {
+      "step": 420,
+      "method": "flow",
+      "typical": 0.3819505590794569,
+      "primary": 0.4010441297232442,
+      "greedy": 0.8209890436610994,
+      "min_draw": 0.31102778516600177,
+      "max_draw": 0.4439965432284867,
+      "exact": 0,
+      "exact_proposals": 0,
+      "missing": 0
+    },
+    {
+      "step": 420,
+      "method": "reinforce",
+      "typical": 0.7529853968752238,
+      "primary": 0.7529853968752238,
+      "greedy": 0.7934570785546882,
+      "min_draw": 0.7216229722248185,
+      "max_draw": 0.7529853968752238,
+      "exact": 0,
+      "exact_proposals": 0,
+      "missing": 0
+    },
+    {
+      "step": 840,
+      "method": "flow",
+      "typical": 0.20288930403082428,
+      "primary": 0.24164465772998792,
+      "greedy": 0.7875256625284319,
+      "min_draw": 0.2346098841906597,
+      "max_draw": 0.37793221535871424,
+      "exact": 0,
+      "exact_proposals": 0,
+      "missing": 0
+    },
+    {
+      "step": 840,
+      "method": "reinforce",
+      "typical": 0.7529853968752238,
+      "primary": 0.7529853968752238,
+      "greedy": 1.0024357346772035,
+      "min_draw": 0.7216229722248185,
+      "max_draw": 0.7529853968752238,
+      "exact": 0,
+      "exact_proposals": 0,
+      "missing": 0
+    }
+  ],
+  "cases": [
+    {
+      "step": 210,
+      "method": "flow",
+      "case": "synthetic_holdout_square",
+      "median": 0.3568627815528053,
+      "original_draw": 0.0006712254212932942,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "flow",
+      "case": "synthetic_holdout_square_y",
+      "median": 0.6236013704702754,
+      "original_draw": 0.6854360205101667,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "flow",
+      "case": "synthetic_holdout_square_difference_log",
+      "median": 0.6589470633597457,
+      "original_draw": 0.8027868101584417,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "flow",
+      "case": "synthetic_holdout_rational_sum",
+      "median": 0.2618180104695361,
+      "original_draw": 0.2962153422196261,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "flow",
+      "case": "synthetic_holdout_product",
+      "median": 1.0,
+      "original_draw": 0.9839636950828134,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "flow",
+      "case": "synthetic_holdout_square_difference",
+      "median": 0.7133533579233535,
+      "original_draw": 0.7191376885291725,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square",
+      "median": 0.6914375260871035,
+      "original_draw": 0.6914375260871035,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_y",
+      "median": 0.7218434467995131,
+      "original_draw": 0.7218434467995131,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_difference_log",
+      "median": 0.8027868101584417,
+      "original_draw": 0.8027868101584417,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "reinforce",
+      "case": "synthetic_holdout_rational_sum",
+      "median": 0.7169772517247105,
+      "original_draw": 0.7169772517247105,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "reinforce",
+      "case": "synthetic_holdout_product",
+      "median": 1.0092321696553923,
+      "original_draw": 1.0092321696553923,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 210,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_difference",
+      "median": 0.7841273469509347,
+      "original_draw": 0.7841273469509347,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "flow",
+      "case": "synthetic_holdout_square",
+      "median": 0.0006712254212932797,
+      "original_draw": 0.020152140712022502,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "flow",
+      "case": "synthetic_holdout_square_y",
+      "median": 0.2944765924405644,
+      "original_draw": 0.5263307486344073,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "flow",
+      "case": "synthetic_holdout_square_difference_log",
+      "median": 0.5445284621516288,
+      "original_draw": 0.5445284621516288,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "flow",
+      "case": "synthetic_holdout_rational_sum",
+      "median": 0.1944265261817224,
+      "original_draw": 0.33266373372813896,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "flow",
+      "case": "synthetic_holdout_product",
+      "median": 0.6716570043367271,
+      "original_draw": 0.000978620850945326,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "flow",
+      "case": "synthetic_holdout_square_difference",
+      "median": 0.4694245257183494,
+      "original_draw": 0.4694245257183494,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square",
+      "median": 0.6914375260871035,
+      "original_draw": 0.6914375260871035,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_y",
+      "median": 0.7218434467995131,
+      "original_draw": 0.7218434467995131,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_difference_log",
+      "median": 0.8027868101584417,
+      "original_draw": 0.8027868101584417,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "reinforce",
+      "case": "synthetic_holdout_rational_sum",
+      "median": 0.7169772517247105,
+      "original_draw": 0.7169772517247105,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "reinforce",
+      "case": "synthetic_holdout_product",
+      "median": 1.0092321696553923,
+      "original_draw": 1.0092321696553923,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 420,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_difference",
+      "median": 0.7841273469509347,
+      "original_draw": 0.7841273469509347,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "flow",
+      "case": "synthetic_holdout_square",
+      "median": 0.03172002799742286,
+      "original_draw": 0.03172002799742286,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "flow",
+      "case": "synthetic_holdout_square_y",
+      "median": 0.21310750500883438,
+      "original_draw": 0.2906182124071616,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "flow",
+      "case": "synthetic_holdout_square_difference_log",
+      "median": 0.6016136495735502,
+      "original_draw": 0.6677090542508912,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "flow",
+      "case": "synthetic_holdout_rational_sum",
+      "median": 0.1926711030528142,
+      "original_draw": 0.1926711030528142,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "flow",
+      "case": "synthetic_holdout_product",
+      "median": 0.08393084175692943,
+      "original_draw": 0.06323476561812479,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "flow",
+      "case": "synthetic_holdout_square_difference",
+      "median": 0.5644207133318536,
+      "original_draw": 0.5644207133318536,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square",
+      "median": 0.6914375260871035,
+      "original_draw": 0.6914375260871035,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_y",
+      "median": 0.7218434467995131,
+      "original_draw": 0.7218434467995131,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_difference_log",
+      "median": 0.8027868101584417,
+      "original_draw": 0.8027868101584417,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "reinforce",
+      "case": "synthetic_holdout_rational_sum",
+      "median": 0.7169772517247105,
+      "original_draw": 0.7169772517247105,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "reinforce",
+      "case": "synthetic_holdout_product",
+      "median": 1.0092321696553923,
+      "original_draw": 1.0092321696553923,
+      "exact": 0,
+      "usable": 5
+    },
+    {
+      "step": 840,
+      "method": "reinforce",
+      "case": "synthetic_holdout_square_difference",
+      "median": 0.7841273469509347,
+      "original_draw": 0.7841273469509347,
+      "exact": 0,
+      "usable": 5
+    }
+  ],
+  "diagnostic": [
+    {
+      "step": 210,
+      "gap_last_round": 60.290388107299805,
+      "gap_fixed": 62.1895165551648,
+      "gap_fixed_valid": 51.63989476819086,
+      "training_J": 4.683929203172207,
+      "training_valid": 0.7678571428571429
+    },
+    {
+      "step": 420,
+      "gap_last_round": 34.80605125427246,
+      "gap_fixed": 67.55986717751625,
+      "gap_fixed_valid": 56.64538604290554,
+      "training_J": 1.3779265627043802,
+      "training_valid": 0.84375
+    },
+    {
+      "step": 840,
+      "gap_last_round": 15.44083547592163,
+      "gap_fixed": 75.68423110640836,
+      "gap_fixed_valid": 61.957393325235664,
+      "training_J": 1.130770870809899,
+      "training_valid": 0.9040178571428571
+    }
+  ],
+  "fixed_paths": 448,
+  "valid_fixed_paths": 315,
+  "seeds": [
+    10017,
+    11017,
+    12017,
+    13017,
+    14017
+  ]
+}

@@ -1,0 +1,19 @@
+reference,mode,case,distinct,valid,exact,at_limit,mean_nodes,optional_stops,mean_p_when_optional,median_test_mse,conditional_median_test_mse
+f = a*x**2,rmse,synthetic_holdout_square,10,3,0,9,19.9,14,0.005691373654242072,5.761842171062213,4.859088728947876
+f = a*x**2 + b*y,rmse,synthetic_holdout_square_y,10,3,0,10,22,20,0.0024853456066921352,18084.68963346965,8.275716442127091
+f = a*(x - y)**2 + b*log(1 + y),rmse,synthetic_holdout_square_difference_log,10,5,0,10,22,16,0.005753930454375222,951.849451263843,10.470171960069699
+f = a*((x + y)/(1 + x**2)),rmse,synthetic_holdout_rational_sum,10,6,0,10,22,16,0.00450429497868754,110.44400910059801,2.79360262524904
+f = x*y,rmse,synthetic_holdout_product,10,6,0,10,22,20,0.003355283918790519,2.428450037570735,10.16915786645924
+f = a*(x - y)**2,rmse,synthetic_holdout_square_difference,10,7,0,9,19.9,17,0.00469860463293598,99.5429971882386,9.025928136760667
+f = a*x**2,j,synthetic_holdout_square,10,4,0,10,22,20,0.0035425934824161232,2.3098094110743403,3.1791155361000882
+f = a*x**2 + b*y,j,synthetic_holdout_square_y,10,4,0,10,22,20,0.0039475655648857355,941.2263572034583,2.5609339003251677
+f = a*(x - y)**2 + b*log(1 + y),j,synthetic_holdout_square_difference_log,10,2,0,10,22,12,0.003238144020239512,7.063451548578707,4.5275029779859395
+f = a*((x + y)/(1 + x**2)),j,synthetic_holdout_rational_sum,10,2,0,10,22,16,0.003600567390094511,320.6740569210152,4.5751827296237675
+f = x*y,j,synthetic_holdout_product,10,5,0,10,22,17,0.004751707824385341,5.175605580086836,1.473378741425557
+f = a*(x - y)**2,j,synthetic_holdout_square_difference,10,0,0,10,22,20,0.0064974460052326325,,7.792042132737599
+f = a*x**2,initial,synthetic_holdout_square,10,2,0,8,17.9,13,0.08250558720185207,1.4105153141130184,
+f = a*x**2 + b*y,initial,synthetic_holdout_square_y,10,2,0,7,15.8,12,0.08247874490916729,1.0248190801158032,
+f = a*(x - y)**2 + b*log(1 + y),initial,synthetic_holdout_square_difference_log,10,2,0,10,22,14,0.08302102291158267,2.5010067898672577,
+f = a*((x + y)/(1 + x**2)),initial,synthetic_holdout_rational_sum,10,3,0,10,22,16,0.08282872382551432,2855.2693150758314,
+f = x*y,initial,synthetic_holdout_product,10,2,0,10,22,12,0.08216458869477113,0.5931913523856654,
+f = a*(x - y)**2,initial,synthetic_holdout_square_difference,10,3,0,9,19.9,11,0.08261106163263321,56.40107902736137,

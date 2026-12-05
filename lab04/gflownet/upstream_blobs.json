@@ -1,0 +1,22 @@
+{
+  "data/loader.py": "8c0ec029b57a9e1e1bef5d7479996590d7d4b5c6",
+  "data/prepared/cases.json": "18a98201681ddb508a67e1293a5a3fefd2a74d64",
+  "data/prepared/observations.npz": "b569d92204e5830b058876f64f507770123a48c1",
+  "data/synthetic.py": "0e306597695215caf7dcdf48e87e4ac42ef380e5",
+  "lab4_core/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "lab4_core/config.py": "edc04e18017eae78c1809305e03ce12f4111949d",
+  "lab4_core/losses/cross_entropy.py": "51e63e923ba3f9f2b271a32d55ca5a579d54c01e",
+  "lab4_core/losses/rl/graph_loss.py": "a8d51625217fda5e98b42972999c90786690dc38",
+  "lab4_core/losses/rl/kl.py": "222aad699121de011c683c3b846e2b04384aacf9",
+  "lab4_core/losses/rl/reinforce.py": "827a29d55ce0d8a1d828ba9dc46585f9d4dcb6d8",
+  "lab4_core/network/expressions.py": "4f8ed0b0a1fdee57f0d2e1ab9e88735973ed8783",
+  "lab4_core/network/graph.py": "e4b7f6ddb5711f3842ce4580a5e173775dd669a4",
+  "lab4_core/network/graph_unet.py": "f2a7ce94169e3e359cda067012d9df6ad960440f",
+  "lab4_core/network/legacy_table_encoder.py": "45bc4007fdcfa199c30ce2e099da8318b0853d0f",
+  "lab4_core/network/unet_gru.py": "0fffb35749b6c93d321f8cd9401b988040cfceb7",
+  "lab4_core/reports/audit.py": "b0b9a1b486253bc720e15070f201c86185f35b25",
+  "lab4_core/reports/figures.py": "4c9f437e8d3cb163aee5ac710b4e1405467cb860",
+  "lab4_core/reports/results.py": "47d3a40c2d96a83994afb6631439606f6f97b97c",
+  "lab4_core/reports/slideshow.py": "23d52755631898a121327a5c8535d21d98e23f4c",
+  "train.py": "0c1e7cb8a3db18413a4564e1e61ebd5702722e63"
+}

@@ -1,0 +1,1598 @@
+[
+  {
+    "name": "synthetic_holdout_square",
+    "title": "Квадрат",
+    "target": "a x²",
+    "reward": "rmse",
+    "tree": "trees/01_rmse.svg",
+    "winner": {
+      "prefix": [
+        "-",
+        "y",
+        "+",
+        "*",
+        "+",
+        "x",
+        "C",
+        "*",
+        "x",
+        "C",
+        "+",
+        "-",
+        "y",
+        "C",
+        "exp",
+        "x"
+      ],
+      "formula": "(y - (((x + -0.4058333) * (x * 2.668464)) + ((y - 0.9989785) + exp(x))))",
+      "constants": [
+        -0.4058332923116258,
+        2.6684635480294667,
+        0.9989785442350038
+      ],
+      "count": 1,
+      "train_mse": 0.0003284219900331114,
+      "validation_mse": 0.00038546143174358904,
+      "test_mse": 0.0004191213844304762
+    },
+    "simplified": "-2.66846*x*(x - 0.405833) - exp(x) + 0.998978",
+    "latex": "- 2.66846 x \\left(x - 0.405833\\right) - e^{x} + 0.998978",
+    "simplified_full": "-2.668463548029467*x*(x - 0.4058332923116258) - exp(x) + 0.9989785442350038",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = ((x)² × a)",
+      "J_reference": 0.008000459308641525,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0006710411984123001,
+      "test_mse": 6.100826123961962e-07,
+      "weights": {
+        "a": -3.1999366597643326
+      }
+    },
+    "post_distinct": 777,
+    "test_rel_rmse": 0.01758833668796557,
+    "result": "formulas/synthetic_holdout_square/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "synthetic_holdout_square",
+    "title": "Квадрат",
+    "target": "a x²",
+    "reward": "j",
+    "tree": "trees/01_j.svg",
+    "winner": {
+      "prefix": [
+        "+",
+        "+",
+        "*",
+        "cos",
+        "x",
+        "+",
+        "x",
+        "C",
+        "+",
+        "/",
+        "x",
+        "x",
+        "-",
+        "x",
+        "C",
+        "cos",
+        "+",
+        "+",
+        "x",
+        "x",
+        "+",
+        "x",
+        "C"
+      ],
+      "formula": "(((cos(x) * (x + 7.179869)) + ((x / x) + (x - 8.138384))) + cos(((x + x) + (x + 1.596222))))",
+      "constants": [
+        7.179869172242053,
+        8.138384463585654,
+        1.596222294234705
+      ],
+      "count": 1,
+      "train_mse": 0.1175091696260802,
+      "validation_mse": 0.11544450947168634,
+      "test_mse": 0.14238741216050374
+    },
+    "simplified": "x + (x + 7.17987)*cos(x) + cos(3*x + 1.59622) - 7.13838",
+    "latex": "x + \\left(x + 7.17987\\right) \\cos{\\left(x \\right)} + \\cos{\\left(3 x + 1.59622 \\right)} - 7.13838",
+    "simplified_full": "x + (x + 7.179869172242053)*cos(x) + cos(3*x + 319244458846941/200000000000000) - 7.138384463585654",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = ((x)² × a)",
+      "J_reference": 0.008000459308641525,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0006710411984123001,
+      "test_mse": 6.100826123961962e-07,
+      "weights": {
+        "a": -3.1999366597643326
+      }
+    },
+    "post_distinct": 778,
+    "test_rel_rmse": 0.32418331511855264,
+    "result": "student_j/formulas/synthetic_holdout_square/result.json",
+    "winner_J": {
+      "J": 0.6364153027659065,
+      "NMSE": 0.09441530276590658,
+      "edges": 21,
+      "KL": 0.0,
+      "distance": 1.0
+    }
+  },
+  {
+    "name": "synthetic_holdout_square_y",
+    "title": "Квадрат и линейный член",
+    "target": "a x² + b y",
+    "reward": "rmse",
+    "tree": "trees/02_rmse.svg",
+    "winner": {
+      "prefix": [
+        "*",
+        "/",
+        "-",
+        "square",
+        "x",
+        "*",
+        "y",
+        "C",
+        "+",
+        "+",
+        "y",
+        "y",
+        "+",
+        "y",
+        "y",
+        "*",
+        "/",
+        "*",
+        "y",
+        "y",
+        "sin",
+        "y",
+        "-",
+        "-",
+        "y",
+        "C",
+        "cos",
+        "y"
+      ],
+      "formula": "((((x)² - (y * -0.2426037)) / ((y + y) + (y + y))) * (((y * y) / sin(y)) * ((y - 5.377335) - cos(y))))",
+      "constants": [
+        -0.24260370122202973,
+        5.377335087259093
+      ],
+      "count": 1,
+      "train_mse": 0.0014992142403342157,
+      "validation_mse": 0.0016221077361068719,
+      "test_mse": 0.0016113307066602707
+    },
+    "simplified": "y*(x**2 + 0.242604*y)*(y - cos(y) - 5.37734)/(4*sin(y))",
+    "latex": "\\frac{y \\left(x^{2} + 0.242604 y\\right) \\left(y - \\cos{\\left(y \\right)} - 5.37734\\right)}{4 \\sin{\\left(y \\right)}}",
+    "simplified_full": "0.25*y*(x**2 + 0.2426037012220297*y)*(y - cos(y) - 5.377335087259093)/sin(y)",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = (((x)² × a) + (y × b))",
+      "J_reference": 0.016006251280608074,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0007812855115241845,
+      "test_mse": 2.385851519430969e-07,
+      "weights": {
+        "a": -1.5998902422869379,
+        "b": -0.3500128620026705
+      }
+    },
+    "post_distinct": 749,
+    "test_rel_rmse": 0.06420670840999838,
+    "result": "formulas/synthetic_holdout_square_y/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "synthetic_holdout_square_y",
+    "title": "Квадрат и линейный член",
+    "target": "a x² + b y",
+    "reward": "j",
+    "tree": "trees/02_j.svg",
+    "winner": {
+      "prefix": [
+        "cos",
+        "*",
+        "+",
+        "square",
+        "x",
+        "-",
+        "y",
+        "C",
+        "exp",
+        "-",
+        "y",
+        "y"
+      ],
+      "formula": "cos((((x)² + (y - 4.403612)) * exp((y - y))))",
+      "constants": [
+        4.403611878604742
+      ],
+      "count": 1,
+      "train_mse": 0.09644767121692821,
+      "validation_mse": 0.10517452517026782,
+      "test_mse": 0.09300263353727634
+    },
+    "simplified": "cos(x**2 + y - 4.40361)",
+    "latex": "\\cos{\\left(x^{2} + y - 4.40361 \\right)}",
+    "simplified_full": "cos(x**2 + y - 2201805939302371/500000000000000)",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = (((x)² × a) + (y × b))",
+      "J_reference": 0.016006251280608074,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0007812855115241845,
+      "test_mse": 2.385851519430969e-07,
+      "weights": {
+        "a": -1.5998902422869379,
+        "b": -0.3500128620026705
+      }
+    },
+    "post_distinct": 739,
+    "test_rel_rmse": 0.4877931392668537,
+    "result": "student_j/formulas/synthetic_holdout_square_y/result.json",
+    "winner_J": {
+      "J": 0.8111329100637152,
+      "NMSE": 0.31541368260340763,
+      "edges": 11,
+      "KL": 35.01693399186078,
+      "distance": 0.9473684210526315
+    }
+  },
+  {
+    "name": "synthetic_holdout_square_difference_log",
+    "title": "Квадрат разности и логарифм",
+    "target": "a(x−y)² + b ln(1+y)",
+    "reward": "rmse",
+    "tree": "trees/03_rmse.svg",
+    "winner": {
+      "prefix": [
+        "-",
+        "cos",
+        "square",
+        "-",
+        "y",
+        "C",
+        "*",
+        "-",
+        "+",
+        "x",
+        "C",
+        "-",
+        "y",
+        "C",
+        "-",
+        "*",
+        "y",
+        "C",
+        "*",
+        "x",
+        "C"
+      ],
+      "formula": "(cos(((y - 1.04908))²) - (((x + 0.4713704) - (y - 0.4713704)) * ((y * 2.470913) - (x * 0.1660771))))",
+      "constants": [
+        1.0490800508019695,
+        0.4713703771350775,
+        0.4713703771350775,
+        2.470912560125773,
+        0.1660771474740016
+      ],
+      "count": 1,
+      "train_mse": 0.09957608629962757,
+      "validation_mse": 0.09598133375800069,
+      "test_mse": 0.08689374026120462
+    },
+    "simplified": "-(-0.166077*x + 2.47091*y)*(x - y + 0.942741) + cos((y - 1.04908)**2)",
+    "latex": "- \\left(- 0.166077 x + 2.47091 y\\right) \\left(x - y + 0.942741\\right) + \\cos{\\left(\\left(y - 1.04908\\right)^{2} \\right)}",
+    "simplified_full": "-(-0.1660771474740016*x + 2.470912560125773*y)*(x - y + 0.942740754270155) + cos((y - 2098160101603939/2000000000000000)**2)",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = ((((x − y))² × a) + (log((1 + y)) × b))",
+      "J_reference": 0.026024654787562482,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0008080143522237539,
+      "test_mse": 1.241109219918575e-06,
+      "weights": {
+        "a": 1.3001224457979494,
+        "b": -0.7499897063504954
+      }
+    },
+    "post_distinct": 778,
+    "test_rel_rmse": 0.21380030464103342,
+    "result": "formulas/synthetic_holdout_square_difference_log/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "synthetic_holdout_square_difference_log",
+    "title": "Квадрат разности и логарифм",
+    "target": "a(x−y)² + b ln(1+y)",
+    "reward": "j",
+    "tree": "trees/03_j.svg",
+    "winner": {
+      "prefix": [
+        "+",
+        "-",
+        "sqrt",
+        "*",
+        "x",
+        "x",
+        "*",
+        "+",
+        "x",
+        "x",
+        "*",
+        "x",
+        "x",
+        "square",
+        "+",
+        "-",
+        "y",
+        "x",
+        "-",
+        "x",
+        "x"
+      ],
+      "formula": "((sqrt((x * x)) - ((x + x) * (x * x))) + (((y - x) + (x - x)))²)",
+      "constants": [],
+      "count": 1,
+      "train_mse": 0.7719209496864484,
+      "validation_mse": 0.6875667476274723,
+      "test_mse": 0.6697166787633473
+    },
+    "simplified": "-2*x**3 + (-x + y)**2 + Abs(x)",
+    "latex": "- 2 x^{3} + \\left(- x + y\\right)^{2} + \\left|{x}\\right|",
+    "simplified_full": "-2.0*x**3 + (-x + y)**2 + Abs(x)",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = ((((x − y))² × a) + (log((1 + y)) × b))",
+      "J_reference": 0.026024654787562482,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0008080143522237539,
+      "test_mse": 1.241109219918575e-06,
+      "weights": {
+        "a": 1.3001224457979494,
+        "b": -0.7499897063504954
+      }
+    },
+    "post_distinct": 747,
+    "test_rel_rmse": 0.5935531735814011,
+    "result": "student_j/formulas/synthetic_holdout_square_difference_log/result.json",
+    "winner_J": {
+      "J": 0.8817874951008943,
+      "NMSE": 0.3477874951008943,
+      "edges": 17,
+      "KL": 0.0,
+      "distance": 1.0
+    }
+  },
+  {
+    "name": "synthetic_holdout_rational_sum",
+    "title": "Рациональная сумма",
+    "target": "a(x+y)/(1+x²)",
+    "reward": "rmse",
+    "tree": "trees/04_rmse.svg",
+    "winner": {
+      "prefix": [
+        "-",
+        "+",
+        "+",
+        "-",
+        "x",
+        "C",
+        "*",
+        "x",
+        "C",
+        "*",
+        "*",
+        "y",
+        "C",
+        "+",
+        "x",
+        "C",
+        "-",
+        "-",
+        "-",
+        "y",
+        "x",
+        "exp",
+        "y",
+        "+",
+        "+",
+        "x",
+        "C",
+        "cos",
+        "y"
+      ],
+      "formula": "((((x - 2.006558) + (x * -4.30289)) + ((y * -0.05245958) * (x + 31.03997))) - (((y - x) - exp(y)) - ((x + -0.006614411) + cos(y))))",
+      "constants": [
+        2.0065578544103446,
+        -4.302889801977674,
+        -0.052459578681355715,
+        31.039965791199556,
+        -0.006614411091982545
+      ],
+      "count": 1,
+      "train_mse": 0.03567280421757609,
+      "validation_mse": 0.02724528580727774,
+      "test_mse": 0.03754440228420608
+    },
+    "simplified": "-0.0524596*x*y - 1.30289*x - 2.62834*y + exp(y) + cos(y) - 2.01317",
+    "latex": "- 0.0524596 x y - 1.30289 x - 2.62834 y + e^{y} + \\cos{\\left(y \\right)} - 2.01317",
+    "simplified_full": "-0.05245957868135571*x*y - 1.302889801977674*x - 2.628343527690023*y + exp(y) + cos(y) - 2.013172265502327",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = (((x + y) / (1 + (x)²)) × a)",
+      "J_reference": 0.020007412649324523,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.001039559531145275,
+      "test_mse": 1.3174594303420896e-06,
+      "weights": {
+        "a": -1.8999781218445422
+      }
+    },
+    "post_distinct": 762,
+    "test_rel_rmse": 0.17549038900144748,
+    "result": "formulas/synthetic_holdout_rational_sum/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "synthetic_holdout_rational_sum",
+    "title": "Рациональная сумма",
+    "target": "a(x+y)/(1+x²)",
+    "reward": "j",
+    "tree": "trees/04_j.svg",
+    "winner": {
+      "prefix": [
+        "-",
+        "-",
+        "/",
+        "square",
+        "x",
+        "+",
+        "x",
+        "x",
+        "+",
+        "+",
+        "y",
+        "x",
+        "-",
+        "x",
+        "y",
+        "y"
+      ],
+      "formula": "((((x)² / (x + x)) - ((y + x) + (x - y))) - y)",
+      "constants": [],
+      "count": 1,
+      "train_mse": 0.13303911974780316,
+      "validation_mse": 0.0951372432034513,
+      "test_mse": 0.11509323026800802
+    },
+    "simplified": "-3*x/2 - y",
+    "latex": "- \\frac{3 x}{2} - y",
+    "simplified_full": "-1.5*x - y",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = (((x + y) / (1 + (x)²)) × a)",
+      "J_reference": 0.020007412649324523,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.001039559531145275,
+      "test_mse": 1.3174594303420896e-06,
+      "weights": {
+        "a": -1.8999781218445422
+      }
+    },
+    "post_distinct": 766,
+    "test_rel_rmse": 0.30725971898400073,
+    "result": "student_j/formulas/synthetic_holdout_rational_sum/result.json",
+    "winner_J": {
+      "J": 0.5440347846791874,
+      "NMSE": 0.07925217598353523,
+      "edges": 15,
+      "KL": 0.0,
+      "distance": 0.8695652173913043
+    }
+  },
+  {
+    "name": "synthetic_holdout_product",
+    "title": "Произведение",
+    "target": "xy",
+    "reward": "rmse",
+    "tree": "trees/05_rmse.svg",
+    "winner": {
+      "prefix": [
+        "-",
+        "*",
+        "-",
+        "*",
+        "y",
+        "C",
+        "-",
+        "y",
+        "C",
+        "+",
+        "-",
+        "x",
+        "C",
+        "*",
+        "x",
+        "C",
+        "square",
+        "-",
+        "square",
+        "x",
+        "square",
+        "x"
+      ],
+      "formula": "((((y * 1.462984) - (y - -2.875748e-07)) * ((x - 2.030184e-05) + (x * 1.159759))) - (((x)² - (x)²))²)",
+      "constants": [
+        1.4629836363661333,
+        -2.8757481404219e-07,
+        2.030183690202275e-05,
+        1.159759243756189
+      ],
+      "count": 1,
+      "train_mse": 8.316378048322647e-08,
+      "validation_mse": 6.891376221335799e-08,
+      "test_mse": 7.266816240763335e-08
+    },
+    "simplified": "(2.15976*x - 2.03018e-5)*(0.462984*y - 2.87575e-7)",
+    "latex": "\\left(2.15976 x - 2.03018 \\cdot 10^{-5}\\right) \\left(0.462984 y - 2.87575 \\cdot 10^{-7}\\right)",
+    "simplified_full": "(2.159759243756189*x - 2.030183690202275e-5)*(0.4629836363661333*y - 2.8757481404219e-7)",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = (x × y)",
+      "J_reference": 0.006000868104105302,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0009719679141316209,
+      "test_mse": 7.169974810839941e-08,
+      "weights": {}
+    },
+    "post_distinct": 760,
+    "test_rel_rmse": 0.000978509852021631,
+    "result": "formulas/synthetic_holdout_product/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "synthetic_holdout_product",
+    "title": "Произведение",
+    "target": "xy",
+    "reward": "j",
+    "tree": "trees/05_j.svg",
+    "winner": {
+      "prefix": [
+        "*",
+        "y",
+        "x"
+      ],
+      "formula": "(y * x)",
+      "constants": [],
+      "count": 1,
+      "train_mse": 8.353041955270203e-08,
+      "validation_mse": 6.885714219919212e-08,
+      "test_mse": 7.169974810839941e-08
+    },
+    "simplified": "x*y",
+    "latex": "x y",
+    "simplified_full": "x*y",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = (x × y)",
+      "J_reference": 0.006000868104105302,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0009719679141316209,
+      "test_mse": 7.169974810839941e-08,
+      "weights": {}
+    },
+    "post_distinct": 760,
+    "test_rel_rmse": 0.000971967914131621,
+    "result": "student_j/formulas/synthetic_holdout_product/result.json",
+    "winner_J": {
+      "J": 0.006000868104105302,
+      "NMSE": 8.681041053018494e-07,
+      "edges": 3,
+      "KL": 0.0,
+      "distance": 0.0
+    }
+  },
+  {
+    "name": "synthetic_holdout_square_difference",
+    "title": "Квадрат разности",
+    "target": "a(x−y)²",
+    "reward": "rmse",
+    "tree": "trees/06_rmse.svg",
+    "winner": {
+      "prefix": [
+        "square",
+        "+",
+        "+",
+        "*",
+        "x",
+        "C",
+        "*",
+        "x",
+        "C",
+        "-",
+        "-",
+        "x",
+        "C",
+        "-",
+        "y",
+        "C"
+      ],
+      "formula": "((((x * 0.2476154) + (x * 0.2476154)) + ((x - 1.004179) - (y - 0.9958201))))²",
+      "constants": [
+        0.2476154463695957,
+        0.2476154452891755,
+        1.0041790206987957,
+        0.9958200892618909
+      ],
+      "count": 1,
+      "train_mse": 0.05043219771151896,
+      "validation_mse": 0.05314889408485611,
+      "test_mse": 0.05064135905452866
+    },
+    "simplified": "(1.49523*x - y - 0.00835893)**2",
+    "latex": "\\left(1.49523 x - y - 0.00835893\\right)^{2}",
+    "simplified_full": "(1.495230891658771*x - y - 0.0083589314369048)**2",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = (((x − y))² × a)",
+      "J_reference": 0.012019818991353145,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0007963530233722222,
+      "test_mse": 1.0689450516270738e-06,
+      "weights": {
+        "a": 1.699871660465438
+      }
+    },
+    "post_distinct": 773,
+    "test_rel_rmse": 0.17333274656983053,
+    "result": "formulas/synthetic_holdout_square_difference/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "synthetic_holdout_square_difference",
+    "title": "Квадрат разности",
+    "target": "a(x−y)²",
+    "reward": "j",
+    "tree": "trees/06_j.svg",
+    "winner": {
+      "prefix": [
+        "square",
+        "+",
+        "-",
+        "*",
+        "y",
+        "y",
+        "*",
+        "y",
+        "C",
+        "cos",
+        "+",
+        "x",
+        "C"
+      ],
+      "formula": "((((y * y) - (y * -1.477942)) + cos((x + 2.02011))))²",
+      "constants": [
+        -1.4779419579800195,
+        2.020109669773321
+      ],
+      "count": 1,
+      "train_mse": 0.3401426296592762,
+      "validation_mse": 0.3279497897430397,
+      "test_mse": 0.36091311631222306
+    },
+    "simplified": "(y**2 + 1.47794*y + cos(x + 2.02011))**2",
+    "latex": "\\left(y^{2} + 1.47794 y + \\cos{\\left(x + 2.02011 \\right)}\\right)^{2}",
+    "simplified_full": "(y**2 + 1.47794195798002*y + cos(x + 2020109669773321/1000000000000000))**2",
+    "physical_output_scale": 1.0,
+    "variables": [
+      "x",
+      "y"
+    ],
+    "input_scales": [
+      1.0,
+      1.0
+    ],
+    "split_rows": {
+      "train": 192,
+      "validation": 128,
+      "test": 128
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "f = (((x − y))² × a)",
+      "J_reference": 0.012019818991353145,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.0007963530233722222,
+      "test_mse": 1.0689450516270738e-06,
+      "weights": {
+        "a": 1.699871660465438
+      }
+    },
+    "post_distinct": 744,
+    "test_rel_rmse": 0.4627317244737658,
+    "result": "student_j/formulas/synthetic_holdout_square_difference/result.json",
+    "winner_J": {
+      "J": 0.6732804211152124,
+      "NMSE": 0.14903737061472716,
+      "edges": 12,
+      "KL": 243.05050048522048,
+      "distance": 1.0
+    }
+  },
+  {
+    "name": "t05_spring_measurement",
+    "title": "Пружина",
+    "target": "q̈ = kq + d q̇",
+    "reward": "rmse",
+    "tree": "trees/07_rmse.svg",
+    "winner": {
+      "prefix": [
+        "*",
+        "-",
+        "V",
+        "-",
+        "+",
+        "V",
+        "V",
+        "+",
+        "V",
+        "Q",
+        "-",
+        "+",
+        "+",
+        "V",
+        "C",
+        "/",
+        "V",
+        "C",
+        "+",
+        "+",
+        "V",
+        "V",
+        "+",
+        "V",
+        "C"
+      ],
+      "formula": "((V - ((V + V) - (V + Q))) * (((V + 0.5001613) + (V / 0.5004276)) - ((V + V) + (V + 1.499838))))",
+      "constants": [
+        0.5001612938932425,
+        0.5004276085170991,
+        1.4998384793721076
+      ],
+      "count": 1,
+      "train_mse": 92.32648974891148,
+      "validation_mse": 83.85869468032695,
+      "test_mse": 129.49511074284183
+    },
+    "simplified": "-0.708093*Q*V - 414.205*Q",
+    "latex": "- 0.708093 Q V - 414.205 Q",
+    "simplified_full": "-0.7080929794025343*Q*V - 414.2046673922099*Q",
+    "physical_output_scale": 414.33842185144766,
+    "variables": [
+      "Q",
+      "V"
+    ],
+    "input_scales": [
+      68.63874254688285,
+      170.32540812422033
+    ],
+    "split_rows": {
+      "train": 556,
+      "validation": 140,
+      "test": 174
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "q_tt = ((q × k1) + (q_t × damping))",
+      "J_reference": 0.014472268957901581,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.03012174382883492,
+      "test_mse": 126.65765662773403,
+      "weights": {
+        "k1": -6.03526636580696,
+        "damping": -0.01173108661947763
+      }
+    },
+    "post_distinct": 756,
+    "test_rel_rmse": 0.030457276930320396,
+    "result": "physics/t05_spring_measurement/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "t05_spring_measurement",
+    "title": "Пружина",
+    "target": "q̈ = kq + d q̇",
+    "reward": "j",
+    "tree": "trees/07_j.svg",
+    "winner": {
+      "prefix": [
+        "-",
+        "square",
+        "*",
+        "*",
+        "V",
+        "Q",
+        "*",
+        "V",
+        "Q",
+        "Q"
+      ],
+      "formula": "((((V * Q) * (V * Q)))² - Q)",
+      "constants": [],
+      "count": 1,
+      "train_mse": 55162.069197620825,
+      "validation_mse": 12805.919508115336,
+      "test_mse": 7713.087820141988
+    },
+    "simplified": "414.338*Q*(Q**3*V**4 - 1)",
+    "latex": "414.338 Q \\left(Q^{3} V^{4} - 1\\right)",
+    "simplified_full": "414.3384218514477*Q*(Q**3*V**4 - 1.0)",
+    "physical_output_scale": 414.33842185144766,
+    "variables": [
+      "Q",
+      "V"
+    ],
+    "input_scales": [
+      68.63874254688285,
+      170.32540812422033
+    ],
+    "split_rows": {
+      "train": 556,
+      "validation": 140,
+      "test": 174
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "q_tt = ((q × k1) + (q_t × damping))",
+      "J_reference": 0.014472268957901581,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.03012174382883492,
+      "test_mse": 126.65765662773403,
+      "weights": {
+        "k1": -6.03526636580696,
+        "damping": -0.01173108661947763
+      }
+    },
+    "post_distinct": 736,
+    "test_rel_rmse": 0.23505988780738896,
+    "result": "student_j/physics/t05_spring_measurement/result.json",
+    "winner_J": {
+      "J": 0.5945933913577589,
+      "NMSE": 0.07459339135775891,
+      "edges": 10,
+      "KL": 0.0,
+      "distance": 1.0
+    }
+  },
+  {
+    "name": "t09_pendulum_measurement",
+    "title": "Маятник",
+    "target": "q̈ = k sin(q) + d q̇",
+    "reward": "rmse",
+    "tree": "trees/08_rmse.svg",
+    "winner": {
+      "prefix": [
+        "*",
+        "Q",
+        "-",
+        "-",
+        "-",
+        "V",
+        "C",
+        "-",
+        "V",
+        "C",
+        "*",
+        "*",
+        "V",
+        "C",
+        "-",
+        "V",
+        "V"
+      ],
+      "formula": "(Q * (((V - 1.579486) - (V - 0.4205137)) - ((V * 1) * (V - V))))",
+      "constants": [
+        1.5794862884345027,
+        0.42051367813192275,
+        1.0
+      ],
+      "count": 1,
+      "train_mse": 0.0037333330015733523,
+      "validation_mse": 0.004097196330844213,
+      "test_mse": 0.005059934955684655
+    },
+    "simplified": "-1.03832*Q",
+    "latex": "- 1.03832 Q",
+    "simplified_full": "-1.038321843782098*Q",
+    "physical_output_scale": 0.8958985178355658,
+    "variables": [
+      "Q",
+      "V"
+    ],
+    "input_scales": [
+      1.0,
+      0.8852840588779827
+    ],
+    "split_rows": {
+      "train": 333,
+      "validation": 111,
+      "test": 112
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "q_tt = ((sin(q) × gravity) + (q_t × damping))",
+      "J_reference": 0.016534222228603433,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.031961430006768855,
+      "test_mse": 0.0004922872711005101,
+      "weights": {
+        "gravity": -1.2639962961939575,
+        "damping": -0.010243044608898725
+      }
+    },
+    "post_distinct": 751,
+    "test_rel_rmse": 0.10246826102689305,
+    "result": "physics/t09_pendulum_measurement/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "t09_pendulum_measurement",
+    "title": "Маятник",
+    "target": "q̈ = k sin(q) + d q̇",
+    "reward": "j",
+    "tree": "trees/08_j.svg",
+    "winner": {
+      "prefix": [
+        "sin",
+        "-",
+        "-",
+        "+",
+        "V",
+        "V",
+        "+",
+        "Q",
+        "V",
+        "-",
+        "+",
+        "V",
+        "Q",
+        "-",
+        "Q",
+        "Q"
+      ],
+      "formula": "sin((((V + V) - (Q + V)) - ((V + Q) - (Q - Q))))",
+      "constants": [],
+      "count": 1,
+      "train_mse": 0.12999913034781657,
+      "validation_mse": 0.015282192428850488,
+      "test_mse": 0.010730080150410545
+    },
+    "simplified": "-0.895898*sin(2*Q)",
+    "latex": "- 0.895898 \\sin{\\left(2 Q \\right)}",
+    "simplified_full": "-0.8958985178355658*sin(2*Q)",
+    "physical_output_scale": 0.8958985178355658,
+    "variables": [
+      "Q",
+      "V"
+    ],
+    "input_scales": [
+      1.0,
+      0.8852840588779827
+    ],
+    "split_rows": {
+      "train": 333,
+      "validation": 111,
+      "test": 112
+    },
+    "reference": {
+      "distance": 0.0,
+      "formula": "q_tt = ((sin(q) × gravity) + (q_t × damping))",
+      "J_reference": 0.016534222228603433,
+      "J_invalid_reason": null,
+      "test_rel_l2": 0.031961430006768855,
+      "test_mse": 0.0004922872711005101,
+      "weights": {
+        "gravity": -1.2639962961939575,
+        "damping": -0.010243044608898725
+      }
+    },
+    "post_distinct": 751,
+    "test_rel_rmse": 0.14921702666347533,
+    "result": "student_j/physics/t09_pendulum_measurement/result.json",
+    "winner_J": {
+      "J": 0.547040047508246,
+      "NMSE": 0.019040047508245915,
+      "edges": 14,
+      "KL": 0.0,
+      "distance": 1.0
+    }
+  },
+  {
+    "name": "wake",
+    "title": "След ротора",
+    "target": "∂w/∂z = −∂u/∂x − ∂v/∂y",
+    "reward": "rmse",
+    "tree": "trees/09_rmse.svg",
+    "winner": {
+      "prefix": [
+        "-",
+        "*",
+        "B",
+        "-",
+        "+",
+        "B",
+        "C",
+        "+",
+        "B",
+        "C",
+        "+",
+        "+",
+        "+",
+        "B",
+        "C",
+        "+",
+        "B",
+        "C",
+        "-",
+        "+",
+        "B",
+        "A",
+        "B"
+      ],
+      "formula": "((B * ((B + 1.500012) - (B + 0.4999875))) - (((B + -0.002724655) + (B + -0.002724655)) + ((B + A) - B)))",
+      "constants": [
+        1.5000121954089147,
+        0.4999875109555683,
+        -0.0027246550437702074,
+        -0.002724655043769843
+      ],
+      "count": 1,
+      "train_mse": 0.0006063145427180927,
+      "validation_mse": 0.0003496384105924505,
+      "test_mse": 0.00047336407159215797
+    },
+    "simplified": "-8.24227*A - 8.24207*B + 0.0449147",
+    "latex": "- 8.24227 A - 8.24207 B + 0.0449147",
+    "simplified_full": "-8.242270847074845*A - 8.242067391124652*B + 0.04491468967120223",
+    "physical_output_scale": 8.242270847074845,
+    "variables": [
+      "A",
+      "B"
+    ],
+    "input_scales": [
+      8.242270847074845,
+      8.242270847074845
+    ],
+    "split_rows": {
+      "train": 3600,
+      "validation": 1440,
+      "test": 1440
+    },
+    "reference": {
+      "formula": "w_z = -(u_x + v_y)",
+      "test_mse": 0.0029482305156703693,
+      "weights": [
+        -1.0,
+        -1.0
+      ]
+    },
+    "post_distinct": 801,
+    "test_rel_rmse": 0.002514060525932821,
+    "result": "measurements/wake/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "wake",
+    "title": "След ротора",
+    "target": "∂w/∂z = −∂u/∂x − ∂v/∂y",
+    "reward": "j",
+    "tree": "trees/09_j.svg",
+    "winner": {
+      "prefix": [
+        "*",
+        "+",
+        "sin",
+        "*",
+        "B",
+        "B",
+        "*",
+        "*",
+        "A",
+        "A",
+        "-",
+        "A",
+        "A",
+        "-",
+        "*",
+        "/",
+        "B",
+        "B",
+        "cos",
+        "B",
+        "+",
+        "cos",
+        "A",
+        "+",
+        "B",
+        "A"
+      ],
+      "formula": "((sin((B * B)) + ((A * A) * (A - A))) * (((B / B) * cos(B)) - (cos(A) + (B + A))))",
+      "constants": [],
+      "count": 1,
+      "train_mse": 58.60316011681104,
+      "validation_mse": 55.46380337051037,
+      "test_mse": 75.5296865233195
+    },
+    "simplified": "8.24227*(-A - B - cos(A) + cos(B))*sin(B**2)",
+    "latex": "8.24227 \\left(- A - B - \\cos{\\left(A \\right)} + \\cos{\\left(B \\right)}\\right) \\sin{\\left(B^{2} \\right)}",
+    "simplified_full": "8.242270847074845*(-A - B - cos(A) + cos(B))*sin(B**2)",
+    "physical_output_scale": 8.242270847074845,
+    "variables": [
+      "A",
+      "B"
+    ],
+    "input_scales": [
+      8.242270847074845,
+      8.242270847074845
+    ],
+    "split_rows": {
+      "train": 3600,
+      "validation": 1440,
+      "test": 1440
+    },
+    "reference": {
+      "formula": "w_z = -(u_x + v_y)",
+      "test_mse": 0.0029482305156703693,
+      "weights": [
+        -1.0,
+        -1.0
+      ]
+    },
+    "post_distinct": 772,
+    "test_rel_rmse": 1.0042386322038144,
+    "result": "student_j/measurements/wake/result.json",
+    "winner_J": {
+      "J": 1.3259414693270763,
+      "NMSE": 0.8164242279477659,
+      "edges": 22,
+      "KL": 0.0,
+      "distance": 0.9310344827586207
+    }
+  },
+  {
+    "name": "attenuation",
+    "title": "Затухание СВЧ",
+    "target": "α = a√U + bU",
+    "reward": "rmse",
+    "tree": "trees/10_rmse.svg",
+    "winner": {
+      "prefix": [
+        "sqrt",
+        "*",
+        "+",
+        "+",
+        "U",
+        "C",
+        "/",
+        "U",
+        "U",
+        "*",
+        "/",
+        "U",
+        "U",
+        "/",
+        "U",
+        "U"
+      ],
+      "formula": "sqrt((((U + -1.044967) + (U / U)) * ((U / U) * (U / U))))",
+      "constants": [
+        -1.0449666625063567
+      ],
+      "count": 1,
+      "train_mse": 7.766550614094886e-06,
+      "validation_mse": 4.625126523445918e-06,
+      "test_mse": 3.2811462101102417e-06
+    },
+    "simplified": "0.0657295*sqrt(U - 0.0449667)",
+    "latex": "0.0657295 \\sqrt{U - 0.0449667}",
+    "simplified_full": "0.06572953132866201*(U - 0.0449666625063567)**0.5",
+    "physical_output_scale": 0.06572953132866201,
+    "variables": [
+      "U"
+    ],
+    "input_scales": [
+      1.0
+    ],
+    "split_rows": {
+      "train": 151,
+      "validation": 111,
+      "test": 151
+    },
+    "reference": {
+      "formula": "a sqrt(U) + b U",
+      "test_mse": 4.540662612107428e-06,
+      "weights": [
+        0.06322414155367566,
+        0.0007913288517980591
+      ]
+    },
+    "post_distinct": 829,
+    "test_rel_rmse": 0.027494255805974355,
+    "result": "measurements/attenuation/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "attenuation",
+    "title": "Затухание СВЧ",
+    "target": "α = a√U + bU",
+    "reward": "j",
+    "tree": "trees/10_j.svg",
+    "winner": {
+      "prefix": [
+        "*",
+        "*",
+        "/",
+        "sqrt",
+        "U",
+        "+",
+        "U",
+        "U",
+        "/",
+        "+",
+        "U",
+        "C",
+        "/",
+        "U",
+        "C",
+        "U"
+      ],
+      "formula": "(((sqrt(U) / (U + U)) * ((U + -0.01041418) / (U / 1.969604))) * U)",
+      "constants": [
+        -0.010414183458923048,
+        1.9696042390933586
+      ],
+      "count": 1,
+      "train_mse": 7.547402733249231e-06,
+      "validation_mse": 4.700544574583919e-06,
+      "test_mse": 4.086890118595268e-06
+    },
+    "simplified": "0.0647306*(U - 0.0104142)/sqrt(U)",
+    "latex": "\\frac{0.0647306 \\left(U - 0.0104142\\right)}{\\sqrt{U}}",
+    "simplified_full": "0.06473058176927621*(U - 0.01041418345892305)/U**0.5",
+    "physical_output_scale": 0.06572953132866201,
+    "variables": [
+      "U"
+    ],
+    "input_scales": [
+      1.0
+    ],
+    "split_rows": {
+      "train": 151,
+      "validation": 111,
+      "test": 151
+    },
+    "reference": {
+      "formula": "a sqrt(U) + b U",
+      "test_mse": 4.540662612107428e-06,
+      "weights": [
+        0.06322414155367566,
+        0.0007913288517980591
+      ]
+    },
+    "post_distinct": 819,
+    "test_rel_rmse": 0.0306849668209208,
+    "result": "student_j/measurements/attenuation/result.json",
+    "winner_J": {
+      "J": 0.5093488650777545,
+      "NMSE": 0.0010879955125370773,
+      "edges": 15,
+      "KL": 0.0,
+      "distance": 0.9565217391304348
+    }
+  },
+  {
+    "name": "phase",
+    "title": "Фаза СВЧ",
+    "target": "β = a√U + bU",
+    "reward": "rmse",
+    "tree": "trees/11_rmse.svg",
+    "winner": {
+      "prefix": [
+        "*",
+        "sqrt",
+        "/",
+        "+",
+        "U",
+        "C",
+        "/",
+        "U",
+        "C",
+        "+",
+        "-",
+        "*",
+        "U",
+        "C",
+        "/",
+        "U",
+        "U",
+        "/",
+        "/",
+        "U",
+        "C",
+        "+",
+        "U",
+        "U"
+      ],
+      "formula": "(sqrt(((U + 0.006739448) / (U / 0.7847891))) * (((U * 0.9927792) - (U / U)) + ((U / 0.5015925) / (U + U))))",
+      "constants": [
+        0.006739448098810257,
+        0.7847891152228215,
+        0.9927791942085766,
+        0.5015925010526162
+      ],
+      "count": 1,
+      "train_mse": 6.175595472191213e-05,
+      "validation_mse": 5.1087462284838e-05,
+      "test_mse": 0.0001836825491323403
+    },
+    "simplified": "211.835*sqrt((U + 0.00673945)/U)*(0.992779*U - 0.00317489)",
+    "latex": "211.835 \\sqrt{\\frac{U + 0.00673945}{U}} \\left(0.992779 U - 0.00317489\\right)",
+    "simplified_full": "211.8354187619342*((U + 0.006739448098810257)/U)**0.5*(0.9927791942085766*U - 0.003174890073663899)",
+    "physical_output_scale": 239.12340718863342,
+    "variables": [
+      "U"
+    ],
+    "input_scales": [
+      1.0
+    ],
+    "split_rows": {
+      "train": 151,
+      "validation": 111,
+      "test": 151
+    },
+    "reference": {
+      "formula": "a sqrt(U) + b U",
+      "test_mse": 0.0001782784666205291,
+      "weights": [
+        0.05864893764711947,
+        210.28066193095137
+      ]
+    },
+    "post_distinct": 835,
+    "test_rel_rmse": 5.6675148011119015e-05,
+    "result": "measurements/phase/result.json",
+    "winner_J": null
+  },
+  {
+    "name": "phase",
+    "title": "Фаза СВЧ",
+    "target": "β = a√U + bU",
+    "reward": "j",
+    "tree": "trees/11_j.svg",
+    "winner": {
+      "prefix": [
+        "+",
+        "cos",
+        "-",
+        "+",
+        "U",
+        "C",
+        "/",
+        "U",
+        "U",
+        "sin",
+        "*",
+        "/",
+        "U",
+        "C",
+        "*",
+        "U",
+        "U"
+      ],
+      "formula": "(cos(((U + -0.6472016) - (U / U))) + sin(((U / 9.853507) * (U * U))))",
+      "constants": [
+        -0.6472016376470187,
+        9.853507196717983
+      ],
+      "count": 1,
+      "train_mse": 18.74771313531016,
+      "validation_mse": 19.937633792211255,
+      "test_mse": 18.732426305557826
+    },
+    "simplified": "239.123*sin(0.101487*U**3) + 239.123*cos(U - 1.6472)",
+    "latex": "239.123 \\sin{\\left(0.101487 U^{3} \\right)} + 239.123 \\cos{\\left(U - 1.6472 \\right)}",
+    "simplified_full": "239.1234071886334*sin(1000000000000000*U**3/9853507196717983) + 239.1234071886334*cos(U - 16472016376470187/10000000000000000)",
+    "physical_output_scale": 239.12340718863342,
+    "variables": [
+      "U"
+    ],
+    "input_scales": [
+      1.0
+    ],
+    "split_rows": {
+      "train": 151,
+      "validation": 111,
+      "test": 151
+    },
+    "reference": {
+      "formula": "a sqrt(U) + b U",
+      "test_mse": 0.0001782784666205291,
+      "weights": [
+        0.05864893764711947,
+        210.28066193095137
+      ]
+    },
+    "post_distinct": 828,
+    "test_rel_rmse": 0.01809904794192847,
+    "result": "student_j/measurements/phase/result.json",
+    "winner_J": {
+      "J": 0.5303486819245258,
+      "NMSE": 0.0003486819245257246,
+      "edges": 15,
+      "KL": 0.0,
+      "distance": 1.0
+    }
+  }
+]
